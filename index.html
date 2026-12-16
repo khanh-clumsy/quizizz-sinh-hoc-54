@@ -1023,6 +1023,71 @@
       color: #fde68a;
       font-size: 13px;
     }
+
+    /* Phần Trả lời ngắn */
+    .part-card-short {
+      margin-top: 22px;
+      border-color: rgba(56, 189, 248, 0.35);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.08) 0%, var(--bg-card) 45%);
+    }
+
+    .badge-top-short {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.4);
+      color: #bae6fd;
+    }
+
+    .btn-info {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 15px 26px;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .btn-info:hover {
+      filter: brightness(1.08);
+    }
+
+    .short-input-wrap {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: stretch;
+    }
+
+    .short-input {
+      flex: 1;
+      min-width: 220px;
+      background: var(--bg-surface);
+      border: 2px solid rgba(167, 139, 250, 0.4);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      color: var(--text-main);
+      font-size: 17px;
+      font-weight: 700;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .short-input:focus {
+      border-color: #38bdf8;
+      background: var(--bg-surface-hover);
+    }
+
+    .short-input.input-correct {
+      border-color: #34d399;
+      background: var(--success-bg);
+    }
+
+    .short-input.input-wrong {
+      border-color: #fb7185;
+      background: var(--danger-bg);
+    }
   </style>
 </head>
 <body>
@@ -1941,6 +2006,96 @@
       ];
 
       /* =====================================================================
+         1C. PHẦN MỚI: 12 CÂU HỎI TRẢ LỜI NGẮN
+         ===================================================================== */
+      const SHORT_ANSWER_QUESTIONS = [
+        {
+          id: 1,
+          stem: "Câu 1. Bảng dưới đây thể hiện sự thay đổi áp lực máu (mmHg) ở tâm thất trái và cung động mạch chủ trong một chu kỳ tim bình thường của một loài linh trưởng. T0 là thời điểm bắt đầu của một chu kỳ tim.\nTừ bảng trên, hãy cho biết số nhịp tim của loài này trong 1 phút.",
+          answerDisplay: "80 nhịp/phút",
+          acceptedAnswers: ["80", "80 nhịp/phút", "80 nhịp"],
+          explanation: "Chu kỳ tim kéo dài từ T0 đến T0 + 0,75 giây → 0,75 s/chu kỳ → 60 / 0,75 = 80 nhịp/phút."
+        },
+        {
+          id: 2,
+          stem: "Câu 2. Có bao nhiêu loài sau được xếp vào nhóm trao đổi khí qua bề mặt cơ thể: gà, cá heo, ếch, cá mập, mèo, ve sầu, cá sấu, thủy tức.",
+          answerDisplay: "2 loài",
+          acceptedAnswers: ["2", "2 loài"],
+          explanation: "Gồm: ếch (trao đổi khí qua da + phổi) và thủy tức (qua bề mặt cơ thể). Các loài còn lại: gà, cá heo, mèo, ve sầu qua phổi/ống khí; cá mập, cá sấu qua mang/phổi."
+        },
+        {
+          id: 3,
+          stem: "Câu 3. Trong ống tiêu hóa của người có bao nhiêu bộ phận có diễn ra quá trình tiêu hóa hóa học?",
+          answerDisplay: "3 bộ phận",
+          acceptedAnswers: ["3", "3 bộ phận"],
+          explanation: "Gồm: khoang miệng, dạ dày, ruột non."
+        },
+        {
+          id: 4,
+          stem: "Câu 4. Cho các tác nhân sau: (1) Vi khuẩn; (2) Virus; (3) Khói thuốc lá; (4) Thực phẩm quá hạn sử dụng; (5) Khí thải từ các khu công nghiệp; (6) Đồ uống có cồn.\nHãy cho biết có bao nhiêu tác nhân gây ra bệnh liên quan đến đường hô hấp?",
+          answerDisplay: "4 tác nhân",
+          acceptedAnswers: ["4", "4 tác nhân"],
+          explanation: "Gồm: (1) Vi khuẩn, (2) Virus, (3) Khói thuốc lá, (5) Khí thải từ khu công nghiệp. Lưu ý: (4) và (6) chủ yếu gây bệnh tiêu hóa/tuần hoàn."
+        },
+        {
+          id: 5,
+          stem: "Câu 5. Bộ phận Ruột non của người tương ứng với vị trí số mấy ở hình dưới?",
+          answerDisplay: "Số (11)",
+          acceptedAnswers: ["11", "số 11", "số (11)", "(11)"],
+          explanation: "Theo sơ đồ hệ tiêu hóa: (1) miệng, (2) thực quản, (3) dạ dày, (4) gan, (5) túi mật, (6) tụy, (7) ruột già, (8) tuyến nước bọt, (9) hầu, (10) tá tràng, (11) ruột non, (12) ruột thẳng/hậu môn."
+        },
+        {
+          id: 6,
+          stem: "Câu 6. Sắp xếp các ý sau theo đúng trình tự của miễn dịch tế bào:\n(1) Tế bào T độc tương tác với các trình diện kháng nguyên để trở nên hoạt hóa.\n(2) Các tế bào T độc lưu hành trong máu và tiết ra độc tố tiêu diệt các tế bào nhiễm mầm bệnh.\n(3) Tế bào T độc phân chia, tạo ra dòng tế bào T độc hoạt hóa và dòng tế bào T độc nhớ.\n(4) Các tế bào T hỗ trợ tiết cytokine còn làm tế bào T độc hoạt hóa.",
+          answerDisplay: "4 → 1 → 3 → 2",
+          acceptedAnswers: ["4132", "4 1 3 2", "4-1-3-2", "4,1,3,2", "4->1->3->2", "4→1→3→2"],
+          explanation: "Tế bào T hỗ trợ tiết cytokine → T độc tương tác trình diện KN → hoạt hóa & phân chia → tiết độc tố tiêu diệt tế bào nhiễm bệnh."
+        },
+        {
+          id: 7,
+          stem: "Câu 7. Cho các nhóm động vật: bò sát, sâu bọ, cá, thú, giun đất, chim và ếch nhái. Có bao nhiêu nhóm động vật có hệ tuần hoàn kép?",
+          answerDisplay: "4 nhóm",
+          acceptedAnswers: ["4", "4 nhóm"],
+          explanation: "Gồm: bò sát, chim, thú và ếch nhái — đều có hệ tuần hoàn kép; cá có tuần hoàn đơn, sâu bọ và giun đất có tuần hoàn hở/không kép theo chương trình phổ thông."
+        },
+        {
+          id: 8,
+          stem: "Câu 8. Có bao nhiêu loài sau đây là động vật trao đổi khí qua phổi?\n- Ếch nhái trưởng thành\n- Bò sát\n- Động vật nguyên sinh\n- Châu chấu\n- Chim\n- Động vật có vú",
+          answerDisplay: "4 loài",
+          acceptedAnswers: ["4", "4 loài"],
+          explanation: "Gồm: 1. Ếch nhái trưởng thành, 2. Bò sát, 5. Chim, 6. Động vật có vú."
+        },
+        {
+          id: 9,
+          stem: "Câu 9. Cho các bệnh: viêm mũi, viêm phổi, viêm xoang và ung thư khí quản. Có bao nhiêu bệnh là bệnh của đường dẫn khí?",
+          answerDisplay: "3 bệnh",
+          acceptedAnswers: ["3", "3 bệnh"],
+          explanation: "Gồm: viêm mũi, viêm phổi, viêm xoang; ung thư khí quản là bệnh liên quan khí quản nhưng thường xếp vào bệnh đường hô hấp/phổi — nếu xét \"đường dẫn khí\" thuần túy thì viêm mũi, viêm xoang, viêm phổi = 3; theo đáp án phổ thông: 3."
+        },
+        {
+          id: 10,
+          stem: "Câu 10. Quan sát đường đi của máu trong hệ tuần hoàn dưới đây và cho biết mao mạch mang tương ứng với vị trí số mấy?",
+          answerDisplay: "Số 3",
+          acceptedAnswers: ["3", "số 3", "số (3)", "(3)"],
+          explanation: "Trong sơ đồ hệ tuần hoàn đơn của cá: 1 là tâm thất, 2 là động mạch chủ, 3 là mao mạch mang, 4 là động mạch lưng, 5 là mao mạch cơ thể, 6 là tĩnh mạch."
+        },
+        {
+          id: 11,
+          stem: "Câu 11. Cho một số phản ứng miễn dịch sau đây:\n(1) Tế bào lympho B tiết kháng thể\n(2) Niêm mạc đường hô hấp tiết dịch nhầy\n(3) Sản xuất các peptide và protein chống lại mầm bệnh\n(4) Hoạt hóa và tăng sinh tế bào lympho T\n(5) Tuyến nước bọt tiết lysozyme giúp kháng khuẩn\n(6) Phản ứng viêm\n(7) Sốt\n(8) Hoạt động thực bào của các tế bào bạch cầu\nHãy cho biết có bao nhiêu phản ứng thuộc đáp ứng miễn dịch không đặc hiệu?",
+          answerDisplay: "6 phản ứng",
+          acceptedAnswers: ["6", "6 phản ứng"],
+          explanation: "Gồm: (2), (3), (5), (6), (7), (8). Còn (1) và (4) là miễn dịch đặc hiệu."
+        },
+        {
+          id: 12,
+          stem: "Câu 12. Cho một số tế bào:\n(1) Tế bào T độc\n(2) Tế bào B\n(3) Tế bào trình diện kháng nguyên\n(4) Tế bào T hỗ trợ\n(5) Tương bào\n(6) Tế bào B nhớ\n(7) Tế bào T độc nhớ\nHãy cho biết có bao nhiêu tế bào tham gia vào cơ chế miễn dịch dịch thể?",
+          answerDisplay: "5 tế bào",
+          acceptedAnswers: ["5", "5 tế bào"],
+          explanation: "Gồm: (2) Tế bào B, (3) Tế bào trình diện kháng nguyên, (4) Tế bào T hỗ trợ, (5) Tương bào, (6) Tế bào B nhớ. Các tế bào T độc và T độc nhớ thuộc miễn dịch tế bào."
+        }
+      ];
+
+      /* =====================================================================
          2. TRẠNG THÁI ỨNG DỤNG & BỘ ĐẾM THỜI GIAN THAM KHẢO (KHÔNG GIỚI HẠN)
          ===================================================================== */
       const AUTO_NEXT_MS = 1200;
@@ -2067,12 +2222,16 @@
         toggleShuffleQuestions() {
           state.shuffleQuestions = !state.shuffleQuestions;
           if (state.screen === "quiz") {
-            const sourcePool = state.section === "tf10" ? TRUE_FALSE_QUESTIONS : RAW_QUESTIONS;
+            const sourcePool = state.section === "tf10"
+              ? TRUE_FALSE_QUESTIONS
+              : (state.section === "short12" ? SHORT_ANSWER_QUESTIONS : RAW_QUESTIONS);
             const base = state.questions
               .map((item) => sourcePool.find((r) => r.id === item.id))
               .filter(Boolean);
             if (state.section === "tf10") {
               this.startTfSection(base, true);
+            } else if (state.section === "short12") {
+              this.startShortSection(base, true);
             } else {
               this.startQuiz(base, true);
             }
@@ -2165,6 +2324,32 @@
           render();
           window.scrollTo(0, 0);
         },
+        jumpToShortQuestionId(questionId) {
+          clearAutoTimer();
+          state.showQuestionModal = false;
+
+          if (state.screen === "quiz" && state.section === "short12" && state.questions.length > 0) {
+            const foundIdx = state.questions.findIndex((q) => q.id === questionId);
+            if (foundIdx >= 0) {
+              state.currentIndex = foundIdx;
+              render();
+              window.scrollTo(0, 0);
+              return;
+            }
+          }
+
+          state.section = "short12";
+          state.questions = buildDeck(SHORT_ANSWER_QUESTIONS, true);
+          const idx = state.questions.findIndex((q) => q.id === questionId);
+          state.currentIndex = idx >= 0 ? idx : 0;
+          state.answers = {};
+          state.wrongList = [];
+          state.elapsedSeconds = 0;
+          state.screen = "quiz";
+          ensureClock();
+          render();
+          window.scrollTo(0, 0);
+        },
         startQuiz(customList, keepElapsed, forceNoShuffleQuestions) {
           clearAutoTimer();
           state.showQuestionModal = false;
@@ -2186,6 +2371,22 @@
           state.showQuestionModal = false;
           state.section = "tf10";
           state.questions = buildDeck(customList || TRUE_FALSE_QUESTIONS, forceNoShuffleQuestions);
+          state.currentIndex = 0;
+          state.answers = {};
+          state.wrongList = [];
+          if (!keepElapsed) {
+            state.elapsedSeconds = 0;
+          }
+          state.screen = "quiz";
+          ensureClock();
+          render();
+          window.scrollTo(0, 0);
+        },
+        startShortSection(customList, keepElapsed, forceNoShuffleQuestions) {
+          clearAutoTimer();
+          state.showQuestionModal = false;
+          state.section = "short12";
+          state.questions = buildDeck(customList || SHORT_ANSWER_QUESTIONS, forceNoShuffleQuestions);
           state.currentIndex = 0;
           state.answers = {};
           state.wrongList = [];
@@ -2394,6 +2595,80 @@
             }, AUTO_NEXT_MS);
           }
         },
+        updateShortInput(val) {
+          if (state.feedback) return;
+          const q = state.questions[state.currentIndex];
+          if (!q) return;
+          state.answers[q.id] = {
+            ...(state.answers[q.id] || {}),
+            text: val
+          };
+        },
+        checkShortAnswer() {
+          if (state.feedback) return;
+          const q = state.questions[state.currentIndex];
+          if (!q) return;
+
+          const inputEl = document.getElementById("short-answer-input");
+          const rawText = inputEl ? inputEl.value : ((state.answers[q.id] && state.answers[q.id].text) || "");
+          const trimmed = String(rawText || "").trim();
+
+          if (!trimmed) {
+            showToast("Vui lòng nhập đáp án trước khi kiểm tra");
+            if (inputEl) inputEl.focus();
+            return;
+          }
+
+          const norm = (s) => String(s || "")
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/đ/g, "d")
+            .replace(/[()→\-–,.:;]/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+
+          const normCompact = (s) => norm(s).replace(/\s+/g, "");
+
+          const userNorm = norm(trimmed);
+          const userCompact = normCompact(trimmed);
+
+          const isCorrect = q.acceptedAnswers.some((ans) => {
+            const aNorm = norm(ans);
+            const aCompact = normCompact(ans);
+            return userNorm === aNorm || userCompact === aCompact;
+          });
+
+          state.answers[q.id] = {
+            text: trimmed,
+            isCorrect: isCorrect
+          };
+
+          if (isCorrect) {
+            removeWrong(q.id);
+          } else {
+            state.wrongList = state.wrongList.filter((item) => item.question.id !== q.id);
+            state.wrongList.push({
+              question: q,
+              mode: "short12",
+              userAnswer: trimmed,
+              correctAnswer: q.answerDisplay
+            });
+          }
+
+          state.feedback = {
+            isCorrect: isCorrect,
+            userAnswer: trimmed,
+            correctAnswer: q.answerDisplay
+          };
+          render();
+
+          if (isCorrect) {
+            state.autoTimer = setTimeout(() => {
+              this.nextQuestion();
+            }, AUTO_NEXT_MS);
+          }
+        },
         nextQuestion() {
           clearAutoTimer();
           if (state.currentIndex + 1 < state.questions.length) {
@@ -2405,13 +2680,17 @@
           }
         },
         retryWrongQuestions() {
-          const sourcePool = state.section === "tf10" ? TRUE_FALSE_QUESTIONS : RAW_QUESTIONS;
+          const sourcePool = state.section === "tf10"
+            ? TRUE_FALSE_QUESTIONS
+            : (state.section === "short12" ? SHORT_ANSWER_QUESTIONS : RAW_QUESTIONS);
           const wrongQuestions = state.wrongList
             .map((item) => sourcePool.find((r) => r.id === item.question.id))
             .filter(Boolean);
           if (wrongQuestions.length > 0) {
             if (state.section === "tf10") {
               this.startTfSection(wrongQuestions, false);
+            } else if (state.section === "short12") {
+              this.startShortSection(wrongQuestions, false);
             } else {
               this.startQuiz(wrongQuestions, false);
             }
@@ -2426,8 +2705,12 @@
         let modeText = state.mode === "mcq"
           ? "Phần 1: Trắc nghiệm (54 câu)"
           : "Phần 1: Tích đáp án đúng (54 câu)";
-        if (state.screen !== "home" && state.section === "tf10") {
-          modeText = "Phần 2: Đúng / Sai (10 câu • 40 ý)";
+        if (state.screen !== "home") {
+          if (state.section === "tf10") {
+            modeText = "Phần 2: Đúng / Sai (10 câu • 40 ý)";
+          } else if (state.section === "short12") {
+            modeText = "Phần 3: Trả lời ngắn (12 câu)";
+          }
         }
 
         return `
@@ -2436,7 +2719,7 @@
               <button type="button" class="brand-btn" onclick="appActions.goHome()">
                 <span class="brand-logo">Q</span>
                 <span>
-                  <span class="brand-title">Quizizz Sinh Học (54 Câu + 10 Đúng/Sai)</span>
+                  <span class="brand-title">Quizizz Sinh Học (54 + 10 Đ/S + 12 TLN)</span>
                   <span class="brand-sub">${escapeHtml(modeText)}</span>
                 </span>
               </button>
@@ -2465,7 +2748,23 @@
         if (!state.showQuestionModal) return "";
 
         let listHtml = "";
-        if (state.modalFilter === "tf10") {
+        if (state.modalFilter === "short12") {
+          listHtml = SHORT_ANSWER_QUESTIONS.map((q) => `
+            <div class="q-list-item new-badge-card" style="border-color:rgba(56,189,248,0.5); background:rgba(56,189,248,0.07);">
+              <div class="q-list-info">
+                <span class="tag-chip tag-checked" style="display:inline-block; margin-bottom:6px; background:rgba(56,189,248,0.22); color:#bae6fd; border-color:rgba(56,189,248,0.45);">
+                  Phần Trả lời ngắn • Câu ${q.id}
+                </span>
+                <div class="q-list-stem">${escapeHtml(q.stem)}</div>
+                <div class="q-list-ans">Đáp án: ${escapeHtml(q.answerDisplay)}</div>
+                ${q.explanation ? `<div class="note-box" style="margin-top:8px;">${escapeHtml(q.explanation)}</div>` : ""}
+              </div>
+              <button type="button" class="btn-highlight" onclick="appActions.jumpToShortQuestionId(${q.id})">
+                Làm câu này →
+              </button>
+            </div>
+          `).join("");
+        } else if (state.modalFilter === "tf10") {
           listHtml = TRUE_FALSE_QUESTIONS.map((q) => {
             const stmtsHtml = q.statements.map((s) => `
               <div style="font-size:13px; margin-top:6px; padding:6px 10px; border-radius:8px; background:rgba(255,255,255,0.04);">
@@ -2549,6 +2848,13 @@
                 >
                   Phần 2: 10 câu Đúng / Sai
                 </button>
+                <button
+                  type="button"
+                  class="filter-chip ${state.modalFilter === "short12" ? "active" : ""}"
+                  onclick="appActions.setModalFilter('short12')"
+                >
+                  Phần 3: 12 câu Trả lời ngắn
+                </button>
                 ${state.modalFilter === "tf10" ? `
                   <button
                     type="button"
@@ -2557,6 +2863,15 @@
                     onclick="appActions.startTfSection()"
                   >
                     Làm 10 câu Đúng / Sai →
+                  </button>
+                ` : state.modalFilter === "short12" ? `
+                  <button
+                    type="button"
+                    class="btn-info"
+                    style="padding:7px 13px; font-size:12px; margin-left:auto;"
+                    onclick="appActions.startShortSection()"
+                  >
+                    Làm 12 câu Trả lời ngắn →
                   </button>
                 ` : `
                   <button
@@ -2689,6 +3004,34 @@
                   onclick="appActions.openQuestionModal('tf10')"
                 >
                   Xem danh sách 10 câu Đúng / Sai
+                </button>
+              </div>
+            </div>
+
+            <div class="card part-card-short">
+              <div class="badge-top badge-top-short">Phần 3 (Tách Riêng) • 12 Câu Hỏi Trả Lời Ngắn</div>
+              <h2 style="margin:0 0 8px; font-size:24px; font-weight:900;">
+                Phần Trả Lời Ngắn — 12 Câu Hỏi Tự Điền Đáp Án
+              </h2>
+              <p class="hero-desc" style="margin-bottom:20px;">
+                Gồm 12 câu hỏi điền số, vị trí, thứ tự hoặc số lượng (nhịp tim, trao đổi khí, tiêu hóa, miễn dịch, tuần hoàn). Nhập ngắn gọn đáp án (ví dụ: <strong>80</strong>, <strong>2</strong>, <strong>11</strong> hoặc <strong>4132</strong>) rồi bấm <strong>Kiểm tra</strong>.
+              </p>
+
+              <div class="action-bar-home">
+                <button
+                  type="button"
+                  class="btn-info"
+                  style="flex:2; min-width:220px;"
+                  onclick="appActions.startShortSection()"
+                >
+                  Bắt đầu làm Phần 3 (12 câu Trả lời ngắn) →
+                </button>
+                <button
+                  type="button"
+                  class="btn-secondary"
+                  onclick="appActions.openQuestionModal('short12')"
+                >
+                  Xem danh sách 12 câu Trả lời ngắn
                 </button>
               </div>
             </div>
@@ -2845,6 +3188,111 @@
         `;
       }
 
+      function renderShortSectionQuiz(q, currentNum, total, isLast, pct) {
+        const fb = state.feedback;
+        const ansRecord = state.answers[q.id] || { text: "" };
+        const currentVal = typeof ansRecord.text === "string" ? ansRecord.text : "";
+
+        let inputCls = "short-input";
+        if (fb) {
+          inputCls += fb.isCorrect ? " input-correct" : " input-wrong";
+        }
+
+        let feedbackHtml = "";
+        if (fb) {
+          if (fb.isCorrect) {
+            feedbackHtml = `
+              <div class="feedback-box feedback-correct">
+                <div class="feedback-body">
+                  <div>
+                    <div style="font-weight:800; color:#6ee7b7;">
+                      ✓ Chính xác! Đáp án: ${escapeHtml(q.answerDisplay)} • Đang chuyển câu sau 1,2 giây...
+                    </div>
+                    ${q.explanation ? `<div style="font-size:13px; color:#fde68a; margin-top:4px;">Giải thích: ${escapeHtml(q.explanation)}</div>` : ""}
+                  </div>
+                  <button type="button" class="btn-ghost" onclick="appActions.nextQuestion()">
+                    ${isLast ? "Xem kết quả →" : "Câu tiếp theo →"}
+                  </button>
+                </div>
+                <div class="auto-bar-track">
+                  <div class="auto-bar-fill"></div>
+                </div>
+              </div>
+            `;
+          } else {
+            feedbackHtml = `
+              <div class="feedback-box feedback-wrong">
+                <div style="font-weight:900; font-size:16px; color:#fda4af;">
+                  ✕ Chưa đúng! Hãy xem đáp án chuẩn dưới đây:
+                </div>
+                <div class="answer-highlight">
+                  Đáp án đúng: ${escapeHtml(q.answerDisplay)}
+                </div>
+                ${q.explanation ? `<div class="note-box">Giải thích: ${escapeHtml(q.explanation)}</div>` : ""}
+                <div style="margin-top:16px; text-align:right;">
+                  <button type="button" class="btn-primary" onclick="appActions.nextQuestion()">
+                    ${isLast ? "Xem kết quả →" : "Câu tiếp theo →"}
+                  </button>
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        return `
+          <main class="main-container">
+            <div class="progress-wrap">
+              <div class="progress-header">
+                <span class="pill">Phần Trả lời ngắn • Câu ${currentNum} / ${total}</span>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button
+                    type="button"
+                    class="btn-ghost ${state.shuffleQuestions ? "active-toggle" : ""}"
+                    onclick="appActions.toggleShuffleQuestions()"
+                  >
+                    Xáo câu: ${state.shuffleQuestions ? "Bật" : "Tắt"}
+                  </button>
+                  <button type="button" class="btn-ghost" onclick="appActions.goSummary()">
+                    Kết thúc bài
+                  </button>
+                </div>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width:${pct}%;"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="question-stem">${escapeHtml(q.stem)}</h2>
+
+              <div class="short-input-wrap">
+                <input
+                  id="short-answer-input"
+                  type="text"
+                  class="${inputCls}"
+                  placeholder="Nhập câu trả lời của bạn..."
+                  value="${escapeHtml(currentVal)}"
+                  ${fb ? "disabled" : `oninput="appActions.updateShortInput(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();appActions.checkShortAnswer();}"`}
+                />
+                ${!fb ? `
+                  <button type="button" class="btn-info" onclick="appActions.checkShortAnswer()">
+                    Kiểm tra
+                  </button>
+                ` : ""}
+              </div>
+
+              ${!fb ? `
+                <div style="margin-top:10px; font-size:12.5px; color:var(--text-muted);">
+                  Mẹo: Bạn có thể nhập ngắn gọn số (ví dụ: <code>80</code>, <code>2</code>, <code>11</code>, <code>4132</code>) hoặc ghi đầy đủ rồi nhấn <strong>Enter</strong>.
+                </div>
+              ` : ""}
+
+              ${feedbackHtml}
+            </div>
+          </main>
+        `;
+      }
+
       function renderQuiz() {
         const q = state.questions[state.currentIndex];
         if (!q) {
@@ -2858,6 +3306,9 @@
 
         if (state.section === "tf10") {
           return renderTfSectionQuiz(q, currentNum, total, isLast, pct);
+        }
+        if (state.section === "short12") {
+          return renderShortSectionQuiz(q, currentNum, total, isLast, pct);
         }
         const isMcq = state.mode === "mcq";
         const fb = state.feedback;
@@ -3029,6 +3480,7 @@
 
       function renderSummary() {
         const isTfSection = state.section === "tf10";
+        const isShortSection = state.section === "short12";
         const total = state.questions.length;
         const correctCount = Object.values(state.answers).filter((a) => a && a.isCorrect).length;
         const wrongCount = state.wrongList.length;
@@ -3075,14 +3527,14 @@
             return `
               <div class="wrong-card">
                 <div style="font-size:12px; font-weight:800; color:#fda4af; text-transform:uppercase; margin-bottom:6px;">
-                  Câu sai #${idx + 1} • ${item.mode === "mcq" ? "Trắc nghiệm" : "Đúng / Sai"}
+                  Câu sai #${idx + 1} • ${item.mode === "short12" ? "Trả lời ngắn" : (item.mode === "mcq" ? "Trắc nghiệm" : "Đúng / Sai")}
                 </div>
                 <div style="font-weight:800; font-size:15px; white-space:pre-line;">
                   ${escapeHtml(item.question.stem)}
                 </div>
                 <div class="wrong-grid">
                   <div class="wrong-col-user">
-                    <div style="font-weight:800; color:#fda4af; margin-bottom:3px;">Bạn đã chọn / tích:</div>
+                    <div style="font-weight:800; color:#fda4af; margin-bottom:3px;">Bạn đã ${item.mode === "short12" ? "nhập" : "chọn / tích"}:</div>
                     <div>${escapeHtml(item.userAnswer)}</div>
                   </div>
                   <div class="wrong-col-correct">
@@ -3091,6 +3543,7 @@
                   </div>
                 </div>
                 ${item.question.note ? `<div class="note-box">${escapeHtml(item.question.note)}</div>` : ""}
+                ${item.question.explanation ? `<div class="note-box">Giải thích: ${escapeHtml(item.question.explanation)}</div>` : ""}
               </div>
             `;
           }).join("");
@@ -3098,8 +3551,8 @@
         return `
           <main class="main-container">
             <div class="card" style="margin-bottom:20px;">
-              <div class="badge-top ${isTfSection ? "badge-top-tf" : ""}">
-                ${isTfSection ? "Kết Quả Phần 2: Đúng / Sai (10 Câu)" : "Kết Quả Phần 1: Trắc Nghiệm (54 Câu)"}
+              <div class="badge-top ${isTfSection ? "badge-top-tf" : (isShortSection ? "badge-top-short" : "")}">
+                ${isTfSection ? "Kết Quả Phần 2: Đúng / Sai (10 Câu)" : (isShortSection ? "Kết Quả Phần 3: Trả Lời Ngắn (12 Câu)" : "Kết Quả Phần 1: Trắc Nghiệm (54 Câu)")}
               </div>
               <h2 style="margin:0 0 6px; font-size:26px; font-weight:900;">
                 Bạn trả lời đúng ${correctCount} / ${total} câu (${rate}%)
@@ -3133,6 +3586,10 @@
                 ${isTfSection ? `
                   <button type="button" class="btn-success" onclick="appActions.startTfSection()">
                     Làm lại Phần Đúng / Sai (10 câu)
+                  </button>
+                ` : isShortSection ? `
+                  <button type="button" class="btn-info" onclick="appActions.startShortSection()">
+                    Làm lại Phần Trả lời ngắn (12 câu)
                   </button>
                 ` : `
                   <button type="button" class="btn-primary" onclick="appActions.startQuiz()">
