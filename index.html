@@ -1,0 +1,3209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quizizz Ôn Tập Sinh Học — 54 Câu Hỏi</title>
+  <style>
+    :root {
+      --bg-dark: #0d0820;
+      --bg-card: #181038;
+      --bg-surface: #22174d;
+      --bg-surface-hover: #2c1e63;
+      --text-main: #f8fafc;
+      --text-muted: #c4b5fd;
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --primary: #8b5cf6;
+      --primary-hover: #7c3aed;
+      --accent: #ec4899;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.16);
+      --danger: #f43f5e;
+      --danger-bg: rgba(244, 63, 94, 0.16);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.16);
+      --radius-lg: 22px;
+      --radius-md: 15px;
+      --radius-sm: 10px;
+      --shadow-card: 0 18px 45px -12px rgba(0, 0, 0, 0.6);
+      --shadow-btn: 0 5px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 15% 10%, #2e1065 0%, #110a2c 48%, #090517 100%);
+      color: var(--text-main);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Thanh điều hướng trên cùng */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(13, 8, 32, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-btn {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: transparent;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6, #3b82f6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 19px;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(139, 92, 246, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 16px;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+    }
+
+    .pill-time {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-ghost.active-toggle {
+      background: rgba(236, 72, 153, 0.24);
+      border-color: #f472b6;
+      color: #fbcfe8;
+    }
+
+    .btn-highlight {
+      background: rgba(139, 92, 246, 0.24);
+      color: #e9d5ff;
+      border: 1px solid rgba(167, 139, 250, 0.5);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-highlight:hover {
+      background: rgba(139, 92, 246, 0.38);
+    }
+
+    /* Vùng nội dung chính */
+    .main-container {
+      flex: 1;
+      max-width: 940px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 34px;
+      }
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.22);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      color: #ddd6fe;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      margin: 0 0 10px;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    @media (min-width: 640px) {
+      .hero-title {
+        font-size: 34px;
+      }
+    }
+
+    .hero-desc {
+      margin: 0 0 24px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .section-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .mode-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: left;
+      color: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: all 0.16s ease;
+      width: 100%;
+    }
+
+    .mode-card:hover {
+      background: var(--bg-surface-hover);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .mode-card.selected-mcq {
+      background: rgba(139, 92, 246, 0.25);
+      border-color: #f472b6;
+    }
+
+    .mode-card.selected-tf {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: #34d399;
+    }
+
+    .mode-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .mode-card.selected-mcq .mode-icon {
+      background: var(--accent);
+    }
+
+    .mode-card.selected-tf .mode-icon {
+      background: var(--success);
+      color: #052e16;
+    }
+
+    .mode-name {
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .mode-text {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .toggle-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      width: 100%;
+      color: inherit;
+      text-align: left;
+    }
+
+    .toggle-box:hover {
+      background: var(--bg-surface-hover);
+    }
+
+    .switch-ui {
+      width: 46px;
+      height: 26px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      position: relative;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .switch-ui::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.2s ease;
+    }
+
+    .switch-ui.on {
+      background: var(--accent);
+    }
+
+    .switch-ui.on::after {
+      transform: translateX(20px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6, #4f46e5);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 15px 26px;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-primary:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-surface-hover);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #10b981, #0d9488);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 13px 22px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .btn-success:hover {
+      filter: brightness(1.07);
+    }
+
+    .btn-warning {
+      background: var(--warning);
+      color: #1e1b4b;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 13px 22px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .action-bar-home {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .action-bar-home .btn-primary {
+      flex: 2;
+      min-width: 220px;
+    }
+
+    .action-bar-home .btn-secondary {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    /* Thanh tiến trình câu hỏi */
+    .progress-wrap {
+      margin-bottom: 18px;
+    }
+
+    .progress-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ec4899, #8b5cf6, #38bdf8);
+      transition: width 0.28s ease;
+    }
+
+    .question-stem {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0 0 22px;
+      white-space: pre-line;
+    }
+
+    @media (min-width: 640px) {
+      .question-stem {
+        font-size: 21px;
+      }
+    }
+
+    /* Danh sách đáp án */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      color: var(--text-main);
+      font-size: 15px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--bg-surface-hover);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .opt-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      flex-shrink: 0;
+      color: #fff;
+    }
+
+    .badge-0 { background: #e11d48; }
+    .badge-1 { background: #0284c7; }
+    .badge-2 { background: #d97706; color: #111827; }
+    .badge-3 { background: #059669; }
+
+    .opt-text {
+      flex: 1;
+    }
+
+    .tf-checkbox {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.06);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
+      flex-shrink: 0;
+      color: transparent;
+    }
+
+    .option-btn.tf-checked {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: #34d399;
+    }
+
+    .option-btn.tf-checked .tf-checkbox {
+      background: var(--success);
+      border-color: var(--success);
+      color: #052e16;
+    }
+
+    .option-btn.opt-correct {
+      background: var(--success-bg);
+      border-color: #34d399;
+      opacity: 1;
+    }
+
+    .option-btn.opt-wrong {
+      background: var(--danger-bg);
+      border-color: #fb7185;
+      opacity: 1;
+    }
+
+    .option-btn.opt-dimmed {
+      opacity: 0.52;
+    }
+
+    .tag-chip {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .tag-correct {
+      background: var(--success);
+      color: #052e16;
+    }
+
+    .tag-wrong {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .tag-checked {
+      background: rgba(52, 211, 153, 0.25);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+    }
+
+    /* Khung phản hồi đúng / sai */
+    .feedback-box {
+      margin-top: 20px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 2px solid transparent;
+    }
+
+    .feedback-correct {
+      background: var(--success-bg);
+      border-color: rgba(52, 211, 153, 0.55);
+    }
+
+    .feedback-wrong {
+      background: var(--danger-bg);
+      border-color: rgba(251, 113, 133, 0.65);
+      padding: 18px;
+    }
+
+    .feedback-body {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .auto-bar-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    .auto-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: #34d399;
+      animation: shrinkWidth 1.2s linear forwards;
+    }
+
+    @keyframes shrinkWidth {
+      from { width: 100%; }
+      to { width: 0%; }
+    }
+
+    .answer-highlight {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #ecfdf5;
+      font-weight: 700;
+    }
+
+    .note-box {
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--warning-bg);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      font-size: 13.5px;
+    }
+
+    .tf-submit-row {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Modal danh sách 54 câu hỏi */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(7, 4, 20, 0.82);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 820px;
+      max-height: 88vh;
+      background: var(--bg-card);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .modal-filters {
+      padding: 12px 22px;
+      background: rgba(0, 0, 0, 0.2);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--accent);
+      border-color: #f472b6;
+      color: #fff;
+    }
+
+    .modal-body {
+      padding: 18px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .q-list-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .q-list-item.new-badge-card {
+      border-color: rgba(236, 72, 153, 0.55);
+      background: rgba(236, 72, 153, 0.08);
+    }
+
+    .q-list-info {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .q-list-stem {
+      font-weight: 700;
+      font-size: 14px;
+      white-space: pre-line;
+      margin-bottom: 6px;
+    }
+
+    .q-list-ans {
+      font-size: 12.5px;
+      color: #6ee7b7;
+      font-weight: 700;
+    }
+
+    /* Màn hình tổng kết */
+    .stats-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .stat-box {
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      min-width: 110px;
+    }
+
+    .stat-num {
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .wrong-card {
+      background: var(--bg-surface);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .wrong-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .wrong-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .wrong-col-user {
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      font-size: 13.5px;
+    }
+
+    .wrong-col-correct {
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      font-size: 13.5px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 18px 14px;
+      font-size: 12px;
+      color: rgba(196, 181, 253, 0.65);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e1b4b;
+      color: #fff;
+      border: 1px solid #a78bfa;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 60;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Phần Đúng / Sai (4 ý a, b, c, d) */
+    .part-card-tf {
+      margin-top: 22px;
+      border-color: rgba(52, 211, 153, 0.35);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, var(--bg-card) 45%);
+    }
+
+    .badge-top-tf {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(52, 211, 153, 0.4);
+      color: #a7f3d0;
+    }
+
+    .tf-statement-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tf-statement-row {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .tf-statement-row.stmt-correct {
+      background: var(--success-bg);
+      border-color: #34d399;
+    }
+
+    .tf-statement-row.stmt-wrong {
+      background: var(--danger-bg);
+      border-color: #fb7185;
+    }
+
+    .tf-stmt-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tf-stmt-text {
+      flex: 1;
+      min-width: 220px;
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .tf-key-pill {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(139, 92, 246, 0.28);
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      color: #e9d5ff;
+      font-weight: 900;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      text-transform: lowercase;
+    }
+
+    .tf-choice-group {
+      display: inline-flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tf-choice-btn {
+      min-width: 72px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .tf-choice-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .tf-choice-btn:disabled {
+      cursor: default;
+    }
+
+    .tf-choice-btn.picked-true {
+      background: rgba(16, 185, 129, 0.25);
+      border-color: #34d399;
+      color: #6ee7b7;
+    }
+
+    .tf-choice-btn.picked-false {
+      background: rgba(244, 63, 94, 0.25);
+      border-color: #fb7185;
+      color: #fda4af;
+    }
+
+    .tf-stmt-feedback {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tf-stmt-explain {
+      color: #fde68a;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         1. BỘ 54 CÂU HỎI GỐC (CÂU 1 - 49 VÀ CÂU 56 - 60, GIỮ NGUYÊN VĂN 100%)
+         ===================================================================== */
+      const RAW_QUESTIONS = [
+        {
+          id: 1,
+          stem: "Câu 1. Động vật có vú và con người trao đổi khí qua?",
+          options: [
+            { key: "A", text: "Da." },
+            { key: "B", text: "Phổi." },
+            { key: "C", text: "Mang." },
+            { key: "D", text: "Ống khí." }
+          ],
+          correctKey: "B"
+        },
+        {
+          id: 2,
+          stem: "Câu 2. Loài động vật nào sau đây hô hấp nhờ vào hệ thống ống khí phân nhánh tới tận các tế bào của cơ thể?",
+          options: [
+            { key: "A", text: "Tôm." },
+            { key: "B", text: "Ếch." },
+            { key: "C", text: "Châu chấu." },
+            { key: "D", text: "Rắn." }
+          ],
+          correctKey: "C"
+        },
+        {
+          id: 3,
+          stem: "Câu 3. Côn trùng trao đổi khí qua?",
+          options: [
+            { key: "A", text: "Phế nang." },
+            { key: "B", text: "Ống khí." },
+            { key: "C", text: "Mang." },
+            { key: "D", text: "Da." }
+          ],
+          correctKey: "B"
+        },
+        {
+          id: 4,
+          stem: "Câu 4. Cơ quan hô hấp của động vật trên cạn nào sau đây trao đổi khí hiệu quả nhất?",
+          options: [
+            { key: "A", text: "phổi của chim." },
+            { key: "B", text: "phổi của bò sát." },
+            { key: "C", text: "phổi và da của ếch nhái." },
+            { key: "D", text: "da của giun đất." }
+          ],
+          correctKey: "A"
+        },
+        {
+          id: 5,
+          stem: "Câu 5. Hô hấp có thêm túi khí là đặc trưng của lớp động vật nào?",
+          options: [
+            { key: "A", text: "Bò sát." },
+            { key: "B", text: "Chim." },
+            { key: "C", text: "Thú." },
+            { key: "D", text: "Cá." }
+          ],
+          correctKey: "B"
+        },
+        {
+          id: 6,
+          stem: "Câu 6. Cá xương có thể lấy được hơn 80% lượng O2 của nước đi qua mang vì dòng nước chảy một chiều qua mang và dòng máu chảy trong mao mạch:",
+          options: [
+            { key: "A", text: "xuyên ngang với dòng nước." },
+            { key: "B", text: "song song, ngược chiều với dòng nước." },
+            { key: "C", text: "song song, cùng chiều với dòng nước." },
+            { key: "D", text: "song song với dòng nước." }
+          ],
+          correctKey: "B"
+        },
+        {
+          id: 7,
+          stem: "Câu 7. Phổi của động vật nào sau đây không được cấu tạo bởi các phế nang?",
+          options: [
+            { key: "A", text: "Cá chép." },
+            { key: "B", text: "Chim bồ câu." },
+            { key: "C", text: "Mèo rừng." },
+            { key: "D", text: "Ếch." }
+          ],
+          correctKey: "B"
+        },
+        {
+          id: 8,
+          stem: "Câu 8. Hệ tuần hoàn có hai dạng là?",
+          options: [
+            { key: "A", text: "Hệ tuần hoàn hở và hệ tuần hoàn kép." },
+            { key: "B", text: "Hệ tuần hoàn đơn và hệ tuần hoàn hở." },
+            { key: "C", text: "Hệ tuần hoàn kín và hệ tuần hoàn kép." },
+            { key: "D", text: "Hệ tuần hoàn hở và hệ tuần hoàn kín." }
+          ],
+          correctKey: "D"
+        },
+        {
+          id: 9,
+          stem: "Câu 9. Ở người, máu vận chuyển trong vòng tuần hoàn lớn được bắt đầu từ:",
+          options: [
+            { key: "A", text: "Tâm thất trái." },
+            { key: "B", text: "Tâm thất phải." },
+            { key: "C", text: "Tâm nhĩ phải." },
+            { key: "D", text: "Tâm nhĩ trái." }
+          ],
+          correctKey: "A"
+        },
+        {
+          id: 10,
+          stem: "Câu 10. Hệ tuần hoàn của nhóm loài nào sau đây không có chức năng vận chuyển khí?",
+          options: [
+            { key: "A", text: "Côn trùng." },
+            { key: "B", text: "Bò sát." },
+            { key: "C", text: "Chim." },
+            { key: "D", text: "Thú." }
+          ],
+          correctKey: "A"
+        },
+        {
+          id: 11,
+          stem: "Câu 11. Trật tự đúng về đường đi của máu trong hệ tuần hoàn kín là:",
+          options: [
+            { key: "A", text: "Tim → động mạch → tĩnh mạch → mao mạch → tim." },
+            { key: "B", text: "Tim → động mạch → mao mạch → tĩnh mạch → tim." },
+            { key: "C", text: "Tim → mao mạch → động mạch → tĩnh mạch → tim." },
+            { key: "D", text: "Tim → động mạch → mao mạch → động mạch → tim." }
+          ],
+          correctKey: "B"
+        },
+        {
+          id: 12,
+          stem: "Câu 12. Ở người trưởng thành, mỗi chu kì tim kéo dài:",
+          options: [
+            { key: "A", text: "0,1 giây; trong đó tâm nhĩ co 0,2 giây, tâm thất co 0,3 giây, thời gian dãn chung là 0,5 giây." },
+            { key: "B", text: "0,8 giây; trong đó tâm nhĩ co 0,1 giây, tâm thất co 0,3 giây, thời gian dãn chung là 0,9 giây." },
+            { key: "C", text: "0,8 giây; trong đó tâm nhĩ co 0,1 giây, tâm thất co 0,3 giây, thời gian dãn chung là 0,4 giây." },
+            { key: "D", text: "0,6 giây; trong đó tâm nhĩ co 0,1 giây, tâm thất co 0,2 giây, thời gian dãn chung là 0,6 giây." }
+          ],
+          correctKey: "C"
+        },
+        {
+          id: 13,
+          stem: "Câu 13. Tim của người có mấy ngăn?",
+          options: [
+            { key: "A", text: "3." },
+            { key: "B", text: "4." },
+            { key: "C", text: "2." },
+            { key: "D", text: "1." }
+          ],
+          correctKey: "B"
+        },
+        {
+          id: 14,
+          stem: "Câu 14. Sơ đồ nào sau đây mô tả đúng hệ tuần hoàn ở thú bình thường?",
+          options: [
+            { key: "A", text: "Sơ đồ I." },
+            { key: "B", text: "Sơ đồ II." },
+            { key: "C", text: "Sơ đồ III." },
+            { key: "D", text: "Sơ đồ IV." }
+          ],
+          correctKey: "D"
+        },
+        {
+          id: 15,
+          stem: "Câu 15. Khi nói về huyết áp, phát biểu nào sau đây sai?",
+          options: [
+            { key: "A", text: "Huyết áp cao nhất là ở động mạch chủ." },
+            { key: "B", text: "Càng xa động mạch chủ huyết áp càng giảm." },
+            { key: "C", text: "Tim đập nhanh và mạnh làm tăng huyết áp." },
+            { key: "D", text: "Huyết áp cao nhất là ở tĩnh mạch chủ." }
+          ],
+          correctKey: "D"
+        },
+        {
+          id: 16,
+          stem: "Câu 16. Hình bên mô tả cấu trúc của tim người, các chữ cái X, Y, Z, W chú thích cho các tâm thất và tâm nhĩ. Trong chu kì tim của người bình thường, hai tâm nào của tim co cùng một lúc?",
+          options: [
+            { key: "A", text: "W và X." },
+            { key: "B", text: "X và Z." },
+            { key: "C", text: "W và Z." },
+            { key: "D", text: "X và Y." }
+          ],
+          correctKey: "A"
+        },
+        {
+          id: 17,
+          stem: "Câu 17. Trong hệ mạch của người bình thường, mạch nào sau đây được cấu tạo gồm 3 lớp?",
+          options: [
+            { key: "A", text: "Động mạch và mao mạch." },
+            { key: "B", text: "Mao mạch và tĩnh mạch." },
+            { key: "C", text: "Động mạch và tĩnh mạch." },
+            { key: "D", text: "Động mạch, mao mạch và tĩnh mạch." }
+          ],
+          correctKey: "C"
+        },
+        {
+          id: 18,
+          stem: "Câu 18. Enzyme pepsin trong dạ dày có tác dụng tiêu hóa:",
+          options: [
+            { key: "A", text: "phospholipid." },
+            { key: "B", text: "protein." },
+            { key: "C", text: "lipid." },
+            { key: "D", text: "carbohydrate." }
+          ],
+          correctKey: "B"
+        },
+        {
+          id: 19,
+          stem: "Câu 19. Tiêu chảy thường do một loại vi-rút hoặc đôi khi do thực phẩm nhiễm bẩn gây ra. Trong trường hợp ít gặp hơn, đây có thể là dấu hiệu của một tình trạng rối loạn khác, chẳng hạn như bệnh viêm ruột hoặc hội chứng ruột kích thích. Các triệu chứng bao gồm thường xuyên đi ngoài phân lỏng, có nước và đau bụng. Nguyên nhân gây ra bệnh tiêu chảy không phải là .........",
+          options: [
+            { key: "A", text: "Ô nhiễm thực phẩm." },
+            { key: "B", text: "Nhịn đại tiện." },
+            { key: "C", text: "Ô nhiễm nguồn nước." },
+            { key: "D", text: "Sử dụng thuốc kháng sinh sai chỉ dẫn." }
+          ],
+          correctKey: "B"
+        },
+        {
+          id: 20,
+          stem: "Câu 20. Ở người và đa số động vật, bộ phận trực tiếp hấp thụ chất dinh dưỡng là:",
+          options: [
+            { key: "A", text: "manh tràng." },
+            { key: "B", text: "ruột non." },
+            { key: "C", text: "dạ dày." },
+            { key: "D", text: "ruột già." }
+          ],
+          correctKey: "B"
+        },
+        {
+          id: 21,
+          stem: "Câu 21. Táo bón là triệu chứng thường gặp, dù ở bất kỳ đối tượng hay độ tuổi nào. Đặc biệt trong xã hội hiện nay, tình trạng này đang có xu hướng gia tăng do sự thiếu cân bằng ở chế độ sinh hoạt và thực đơn dinh dưỡng của mỗi người. Nguyên nhân gây táo bón có thể do:",
+          options: [
+            { key: "A", text: "Ăn ít chất xơ." },
+            { key: "B", text: "Uống đủ nước." },
+            { key: "C", text: "Siêng năng vận động." },
+            { key: "D", text: "Không nhịn đại tiện." }
+          ],
+          correctKey: "A"
+        },
+        {
+          id: 22,
+          stem: "Câu 22. Trong tiêu hóa nội bào, thức ăn được tiêu hóa nhờ enzyme thủy phân của:",
+          options: [
+            { key: "A", text: "lysosome." },
+            { key: "B", text: "ribosome." },
+            { key: "C", text: "không bào." },
+            { key: "D", text: "nhân." }
+          ],
+          correctKey: "A"
+        },
+        {
+          id: 23,
+          stem: "Câu 23. Ở người, giai đoạn chất dinh dưỡng di qua các tế bào biểu mô của lòng ruột để vào mạch máu và mạch bạch huyết là giai đoạn nào của quá trình dinh dưỡng?",
+          options: [
+            { key: "A", text: "Lấy thức ăn." },
+            { key: "B", text: "Tiêu hóa thức ăn." },
+            { key: "C", text: "Hấp thụ chất dinh dưỡng." },
+            { key: "D", text: "Đồng hóa chất." }
+          ],
+          correctKey: "C"
+        },
+        {
+          id: 24,
+          stem: "Câu 24. Loài động vật nào sau đây lấy thức ăn theo kiểu ăn hút?",
+          options: [
+            { key: "A", text: "Trai sông." },
+            { key: "B", text: "Muỗi." },
+            { key: "C", text: "Rắn." },
+            { key: "D", text: "Voi." }
+          ],
+          correctKey: "B"
+        },
+        {
+          id: 25,
+          stem: "Câu 25. Tuyến nước bọt tiết ra enzyme amylase có tác dụng tiêu hóa:",
+          options: [
+            { key: "A", text: "Tinh bột." },
+            { key: "B", text: "Glucose." },
+            { key: "C", text: "Maltose." },
+            { key: "D", text: "Monosaccharide." }
+          ],
+          correctKey: "A"
+        },
+        {
+          id: 26,
+          stem: "Câu 26. Trong hệ tiêu hóa của người, dưới tác dụng của enzyme tiêu hóa, protein được biến đổi thành:",
+          options: [
+            { key: "A", text: "Glucose." },
+            { key: "B", text: "Glycerol." },
+            { key: "C", text: "Amino acid." },
+            { key: "D", text: "Acid béo." }
+          ],
+          correctKey: "C"
+        },
+        {
+          id: 27,
+          stem: "Câu 27. Tiêu hóa hóa học trong ống tiêu hóa ở người không diễn ra ở:",
+          options: [
+            { key: "A", text: "Dạ dày." },
+            { key: "B", text: "Ruột non." },
+            { key: "C", text: "Miệng." },
+            { key: "D", text: "Ruột già." }
+          ],
+          correctKey: "D"
+        },
+        {
+          id: 28,
+          stem: "Câu 28. Tế bào T hỗ trợ hoạt hóa các tế bào miễn dịch (tế bào B và tế bào T độc) bằng cách tiết ra chất nào sau đây?",
+          options: [
+            { key: "A", text: "Dị nguyên." },
+            { key: "B", text: "Kháng thể." },
+            { key: "C", text: "Độc tố." },
+            { key: "D", text: "Cytokinine." }
+          ],
+          correctKey: "D"
+        },
+        {
+          id: 29,
+          stem: "Câu 29. Tế bào miễn dịch nào sau đây không tham gia vào miễn dịch không đặc hiệu?",
+          options: [
+            { key: "A", text: "Đại thực bào." },
+            { key: "B", text: "Bạch cầu trung tính." },
+            { key: "C", text: "Tế bào giết tự nhiên." },
+            { key: "D", text: "Tế bào lympho T nhớ." }
+          ],
+          correctKey: "D"
+        },
+        {
+          id: 30,
+          stem: "Câu 30. Các thụ thể kháng nguyên tự do trong máu được gọi là:",
+          options: [
+            { key: "A", text: "Kháng thể." },
+            { key: "B", text: "Quyết định kháng nguyên." },
+            { key: "C", text: "Cytokinine." },
+            { key: "D", text: "Dị nguyên." }
+          ],
+          correctKey: "A"
+        },
+        {
+          id: 31,
+          stem: "Câu 31. Khi nói về miễn dịch đặc hiệu, phát biểu nào sau đây đúng?",
+          options: [
+            { key: "A", text: "Tế bào B chỉ tham gia vào miễn dịch tế bào, còn tế bào T chỉ tham gia vào miễn dịch dịch thể." },
+            { key: "B", text: "Tế bào T chỉ tham gia vào miễn dịch tế bào, còn tế bào B chỉ tham gia vào miễn dịch dịch thể." },
+            { key: "C", text: "Tế bào T chỉ tham gia vào miễn dịch dịch thể, còn tế bào B tham gia vào cả miễn dịch tế bào và miễn dịch dịch thể." },
+            { key: "D", text: "Tế bào B chỉ tham gia vào miễn dịch dịch thể, còn tế bào T tham gia vào cả miễn dịch tế bào và miễn dịch dịch thể." }
+          ],
+          correctKey: "B"
+        },
+        {
+          id: 32,
+          stem: "Câu 32. Khi nói về miễn dịch đặc hiệu, phát biểu nào sau đây đúng?",
+          options: [
+            { key: "A", text: "Cần có sự tham gia của các tế bào trình diện kháng nguyên." },
+            { key: "B", text: "Tế bào T hỗ trợ hoạt hóa chỉ có thể hoạt hóa tế bào T độc mà không hoạt hóa cho tế bào B." },
+            { key: "C", text: "Tế bào B hoạt hóa lưu hành trong máu và tiết độc tố tiêu diệt mầm bệnh." },
+            { key: "D", text: "Tế bào T độc sản xuất kháng thể để tiêu diệt mầm bệnh theo nhiều cách khác nhau." }
+          ],
+          correctKey: "A"
+        },
+        {
+          id: 33,
+          stem: "Câu 33. Histamin làm cho mạch máu ở vùng lân cận ...(1)... và ...(2)... tính thấm đối với huyết tương. Cụm từ cần điền vào vị trí (1) và (2) là:",
+          options: [
+            { key: "A", text: "1 – co lại; 2 – giảm." },
+            { key: "B", text: "1 – co lại; 2 – tăng." },
+            { key: "C", text: "1 – dãn ra; 2 – giảm." },
+            { key: "D", text: "1 – dãn ra; 2 – tăng." }
+          ],
+          correctKey: "D"
+        },
+        {
+          id: 34,
+          stem: "Câu 34. Đâu là nguyên nhân bên trong gây bệnh cho người và động vật?",
+          options: [
+            { key: "A", text: "Vi khuẩn." },
+            { key: "B", text: "Virus." },
+            { key: "C", text: "Nấm." },
+            { key: "D", text: "Rối loạn di truyền." }
+          ],
+          correctKey: "D"
+        },
+        {
+          id: 35,
+          stem: "Câu 35. Đâu không phải là các đáp ứng không đặc hiệu?",
+          options: [
+            { key: "A", text: "Thực bào." },
+            { key: "B", text: "Kháng nguyên." },
+            { key: "C", text: "Viêm." },
+            { key: "D", text: "Protein chống lại mầm bệnh." }
+          ],
+          correctKey: "B"
+        },
+        {
+          id: 36,
+          stem: "Câu 36. Ở người và vật nuôi, tiêm vaccine là biện pháp chủ động tạo ra:",
+          options: [
+            { key: "A", text: "miễn dịch thứ phát." },
+            { key: "B", text: "miễn dịch nguyên phát." },
+            { key: "C", text: "miễn dịch không đặc hiệu." },
+            { key: "D", text: "các peptide và protein." }
+          ],
+          correctKey: "B",
+          note: "(Lưu ý: Theo SGK, tiêm vaccine tạo miễn dịch nhân tạo chủ động; nếu các phương án không có \"miễn dịch nhân tạo chủ động\", phương án gần nhất là B – miễn dịch nguyên phát / miễn dịch đặc hiệu ban đầu. Trong hình khoanh B là đúng theo bộ đáp án này.)"
+        },
+        {
+          id: 37,
+          stem: "Câu 37. Đâu là một ví dụ của bệnh tự miễn?",
+          options: [
+            { key: "A", text: "Bệnh Lupus ban đỏ toàn thân." },
+            { key: "B", text: "Bệnh đau mắt đỏ." },
+            { key: "C", text: "Bệnh ghẻ." },
+            { key: "D", text: "Bệnh nấm da." }
+          ],
+          correctKey: "A"
+        },
+        {
+          id: 38,
+          stem: "Câu 38. Mô tả nào sau đây đúng khi nói về sự trao đổi khí O2 và CO2 diễn ra ở phổi?",
+          options: [
+            { key: "A", text: "O2 từ phế nang vào máu." },
+            { key: "B", text: "O2 từ máu ra phế nang." },
+            { key: "C", text: "O2 và CO2 từ máu ra phế nang." },
+            { key: "D", text: "O2 và CO2 từ phế nang ra máu." }
+          ],
+          correctKey: "A"
+        },
+        {
+          id: 39,
+          stem: "Câu 39. Sơ đồ bên mô tả quá trình hô hấp ở động vật. Chú thích X và Y trên sơ đồ lần lượt là:",
+          options: [
+            { key: "A", text: "Phổi và tế bào cơ thể." },
+            { key: "B", text: "Tế bào cơ thể và phổi." },
+            { key: "C", text: "Da và phổi." },
+            { key: "D", text: "Tim và phổi." }
+          ],
+          correctKey: "B"
+        },
+        {
+          id: 40,
+          stem: "Câu 40. Khi cá thở ra, diễn biến nào sau đây đúng?",
+          options: [
+            { key: "A", text: "Cửa miệng đóng, thềm miệng nâng lên, nắp mang mở." },
+            { key: "B", text: "Cửa miệng đóng, thềm miệng hạ xuống, nắp mang mở." },
+            { key: "C", text: "Cửa miệng đóng, thềm miệng nâng lên, nắp mang đóng." },
+            { key: "D", text: "Cửa miệng đóng, thềm miệng hạ xuống, nắp mang đóng." }
+          ],
+          correctKey: "A"
+        },
+        {
+          id: 41,
+          stem: "Câu 41. Tại sao một số người mắc hội chứng không dung nạp lactose thì không thể tiêu hóa được sữa?",
+          options: [
+            { key: "A", text: "Do cơ thể sản xuất quá nhiều enzyme lactase gây ức chế sự tiêu hóa sữa." },
+            { key: "B", text: "Do cơ thể không có enzyme lactase – enzyme thủy phân lactose." },
+            { key: "C", text: "Do sữa làm ngăn cản quá trình tiêu hóa cơ học trong ruột non." },
+            { key: "D", text: "Do cơ thể không có enzyme pepsin – enzyme thủy phân lactose." }
+          ],
+          correctKey: "B"
+        },
+        {
+          id: 42,
+          stem: "Câu 42. Ý nào sau đây không phải là lợi ích của luyện tập thể dục, thể thao đối với hệ tuần hoàn?",
+          options: [
+            { key: "A", text: "Cơ tim bền, khỏe hơn." },
+            { key: "B", text: "Tăng thể tích tâm thu." },
+            { key: "C", text: "Lưu lượng tim giảm." },
+            { key: "D", text: "Nhịp tim giảm." }
+          ],
+          correctKey: "C"
+        },
+        {
+          id: 43,
+          stem: "Câu 43. Bệnh nào sau đây không phải bệnh về hệ tuần hoàn?",
+          options: [
+            { key: "A", text: "Cao huyết áp." },
+            { key: "B", text: "Giãn nhiễm mỡ." },
+            { key: "C", text: "Xơ vữa động mạch." },
+            { key: "D", text: "Dị tật tim mạch." }
+          ],
+          correctKey: "B"
+        },
+        {
+          id: 44,
+          stem: "Câu 44. Nội dung nào sau đây không đúng về tác hại của lạm dụng rượu bia đối với tim mạch và sức khỏe?",
+          options: [
+            { key: "A", text: "Tim đập nhanh, mạnh dẫn đến huyết áp tăng cao." },
+            { key: "B", text: "Sử dụng lâu dài, huyết áp cao kéo dài gây yếu cơ tim, rối loạn nhịp tim, tổn thương mạch máu, xuất huyết não." },
+            { key: "C", text: "Người uống nhiều rượu, bia không làm chủ được bản thân, dễ nổi nóng, có những hành động không nghĩ đến hậu quả..." },
+            { key: "D", text: "Làm tim đập chậm, yếu dẫn đến huyết áp tăng cao." }
+          ],
+          correctKey: "D"
+        },
+        {
+          id: 45,
+          stem: "Câu 45. Dựa vào những hiểu biết về ngành Ruột khoang nói chung và thủy tức nói riêng. Em hãy cho biết, những phát biểu sau đây đúng khi nói về hệ hô hấp ở thủy tức?\n1. Có hệ thống mạch máu và máu có chứa sắc tố hô hấp.\n2. Khí CO2 khuếch tán từ trong cơ thể ra ngoài qua lớp tế bào biểu bì.\n3. Có bề mặt trao đổi khí mỏng và ẩm ướt giúp khí khuếch tán dễ dàng.\n4. Khí O2 khuếch tán qua da vào máu, sau đó đi đến các tế bào.",
+          options: [
+            { key: "A", text: "1, 2." },
+            { key: "B", text: "2, 3." },
+            { key: "C", text: "3, 4." },
+            { key: "D", text: "1, 4." }
+          ],
+          correctKey: "B"
+        },
+        {
+          id: 46,
+          stem: "Câu 46. Hình sau đây mô tả quá trình hô hấp ở Giun đất. Qua quá trình hô hấp ở động vật và hình minh họa dưới đây, những phát biểu nào sau đây đúng?\n1. Giun đất hô hấp qua bề mặt cơ thể, bề mặt trao đổi khí là da.\n2. Dưới da có nhiều hệ thống mạch máu có chứa sắc tố hô hấp.\n3. Sơ đồ vận chuyển khí: O2 ngoài → da → máu → tế bào → CO2 → máu → da → ra ngoài.\n4. Da giun đất luôn phải khô ráo để quá trình trao đổi khí diễn ra dễ dàng hơn.",
+          options: [
+            { key: "A", text: "4." },
+            { key: "B", text: "2." },
+            { key: "C", text: "3." },
+            { key: "D", text: "1." }
+          ],
+          correctKey: "C"
+        },
+        {
+          id: 47,
+          stem: "Câu 47. Ở sâu bọ và côn trùng, hệ tuần hoàn hở chỉ thực hiện chức năng nào?",
+          options: [
+            { key: "A", text: "Vận chuyển dinh dưỡng." },
+            { key: "B", text: "Vận chuyển chất bài tiết." },
+            { key: "C", text: "Vận chuyển khí trong hô hấp." },
+            { key: "D", text: "Vận chuyển dinh dưỡng và chất bài tiết." }
+          ],
+          correctKey: "D"
+        },
+        {
+          id: 48,
+          stem: "Câu 48. Hình sau đây mô tả đường đi của máu trong hệ tuần hoàn hở. Có bao nhiêu phát biểu sau đây đúng?\n1. [M] là tĩnh mạch, [N] là mao mạch.\n2. Dịch tuần hoàn trao đổi chất với tế bào qua mao mạch.\n3. Dịch tuần hoàn là máu thuần túy không lẫn dịch mô.\n4. Có một đoạn máu không chảy trong mạch kín.",
+          options: [
+            { key: "A", text: "1." },
+            { key: "B", text: "2." },
+            { key: "C", text: "3." },
+            { key: "D", text: "4." }
+          ],
+          correctKey: "A"
+        },
+        {
+          id: 49,
+          stem: "Câu 49. Hệ tuần hoàn kín có ở:",
+          options: [
+            { key: "A", text: "giun đốt, thân mềm, cá, lưỡng cư, bò sát." },
+            { key: "B", text: "côn trùng, giun đốt, cá, lưỡng cư, bò sát, chim và thú." },
+            { key: "C", text: "mực ống, bạch tuộc, giun đốt, thân mềm và côn trùng." },
+            { key: "D", text: "mực ống, bạch tuộc, cá, lưỡng cư, bò sát, chim và thú." }
+          ],
+          correctKey: "D"
+        },
+        {
+          id: 56,
+          stem: "Câu 56. Bé trai 4 tuổi được bố mẹ đưa đến bác sĩ nhi khoa vì nôn mửa, đau đầu và đau ở xương cánh tay và chân. Khi sờ nắn, bác sĩ lưu ý rằng nhiều hạch bạch huyết to ra, gan cũng vậy. Được biết, trước khi có những triệu chứng trên thì sức khỏe của bé bình thường. Theo em, bác sĩ nhi khoa nên yêu cầu xét nghiệm máu toàn phần tính để xác định bệnh nào sau đây?",
+          options: [
+            { key: "A", text: "bệnh bạch cầu mãn tính." },
+            { key: "B", text: "bệnh viêm gan siêu vi B." },
+            { key: "C", text: "bệnh rối loạn tiểu." },
+            { key: "D", text: "bệnh bạch cầu cấp tính." }
+          ],
+          correctKey: "D"
+        },
+        {
+          id: 57,
+          stem: "Câu 57. Hệ miễn dịch ở người gồm 2 tuyến miễn dịch là:",
+          options: [
+            { key: "A", text: "miễn dịch đặc hiệu và không đặc hiệu." },
+            { key: "B", text: "miễn dịch hoàn toàn và bán hoàn toàn." },
+            { key: "C", text: "miễn dịch tự phát và miễn dịch nhân tạo." },
+            { key: "D", text: "miễn dịch cơ thể và miễn dịch môi trường." }
+          ],
+          correctKey: "A"
+        },
+        {
+          id: 58,
+          stem: "Câu 58. Dựa vào yếu tố nào để phân loại 2 tuyến miễn dịch?",
+          options: [
+            { key: "A", text: "bản chất loại tác nhân gây bệnh." },
+            { key: "B", text: "vị trí tác nhân gây bệnh trong cơ thể." },
+            { key: "C", text: "tính đặc hiệu với tác nhân gây bệnh." },
+            { key: "D", text: "điều kiện sống." }
+          ],
+          correctKey: "C"
+        },
+        {
+          id: 59,
+          stem: "Câu 59. Có bao nhiêu thành phần nào sau đây thuộc hệ miễn dịch bảo vệ cơ thể?\n1. Da, niêm mạc.\n2. Nước mắt, nước tiểu, dịch mũi, dịch dạ dày.\n3. Đại thực bào, bạch cầu trung tính.\n4. Các tế bào lympho B, lympho T, interferon.",
+          options: [
+            { key: "A", text: "1." },
+            { key: "B", text: "2." },
+            { key: "C", text: "3." },
+            { key: "D", text: "4." }
+          ],
+          correctKey: "D",
+          note: "(Cả 4 nhóm đều là thành phần của hệ miễn dịch bảo vệ cơ thể: hàng rào vật lý/hóa học, dịch tiết, tế bào thực bào, tế bào lympho/interferon)"
+        },
+        {
+          id: 60,
+          stem: "Câu 60. Loại virus có khả năng tấn công và làm suy yếu hệ miễn dịch ở người là:",
+          options: [
+            { key: "A", text: "coronavirus." },
+            { key: "B", text: "SARS-CoV-2." },
+            { key: "C", text: "HIV." },
+            { key: "D", text: "HBV." }
+          ],
+          correctKey: "C"
+        }
+      ];
+
+      /* =====================================================================
+         1B. PHẦN MỚI: 10 CÂU HỎI ĐÚNG / SAI (MỖI CÂU 4 Ý a, b, c, d)
+         ===================================================================== */
+      const TRUE_FALSE_QUESTIONS = [
+        {
+          id: 1,
+          stem: "Câu 1. Khi nói đến tiêu hóa động vật, hãy cho biết nhận định sau đây đúng hay sai?",
+          statements: [
+            {
+              key: "a",
+              text: "Dạ dày là nơi tiết ra HCl và pepsin để biến đổi protein thành peptide.",
+              answer: true,
+              explanation: ""
+            },
+            {
+              key: "b",
+              text: "Ruột non là nơi diễn ra hầu hết quá trình biến đổi hóa học để tạo ra các chất đơn giản hấp thụ được vào máu.",
+              answer: true,
+              explanation: ""
+            },
+            {
+              key: "c",
+              text: "Miệng là nơi tiết enzyme amylase trong nước bọt thủy phân tinh bột trong thức ăn thành đường maltose.",
+              answer: true,
+              explanation: ""
+            },
+            {
+              key: "d",
+              text: "Tại dạ dày chỉ biến đổi hóa học; ở dạ dày không có biến đổi cơ học.",
+              answer: false,
+              explanation: "Dạ dày có cả biến đổi cơ học nhờ co bóp và biến đổi hóa học nhờ enzyme."
+            }
+          ]
+        },
+        {
+          id: 2,
+          stem: "Câu 2. Khi nói về tiêu hóa ở động vật, xét các nhận định sau đây, hãy cho biết nhận định sau đây Đúng hay Sai?",
+          statements: [
+            {
+              key: "a",
+              text: "Lysosome là bào quan giúp tiêu hóa ngoại bào.",
+              answer: false,
+              explanation: "Lysosome tham gia tiêu hóa nội bào."
+            },
+            {
+              key: "b",
+              text: "Trong ruột non chủ yếu là tiêu hóa hóa học.",
+              answer: true,
+              explanation: ""
+            },
+            {
+              key: "c",
+              text: "Tiêu hóa nội bào và tiêu hóa ngoại bào đều có quá trình tiêu hóa hóa học của các enzyme tiêu hóa.",
+              answer: true,
+              explanation: ""
+            },
+            {
+              key: "d",
+              text: "Trong túi tiêu hóa, thức ăn được đưa vào và chất thải được đưa ra qua một miệng.",
+              answer: true,
+              explanation: ""
+            }
+          ]
+        },
+        {
+          id: 3,
+          stem: "Câu 3. Hình ảnh sau đây mô tả quá trình trao đổi khí ở chim. Khi nói về hoạt động này, phát biểu nào đúng, phát biểu nào sai?",
+          statements: [
+            {
+              key: "a",
+              text: "Khi hít vào và thở ra, các túi khí đều đầy không khí.",
+              answer: false,
+              explanation: ""
+            },
+            {
+              key: "b",
+              text: "Khi thở ra, không khí giàu O₂ từ túi khí sau lên phổi.",
+              answer: true,
+              explanation: ""
+            },
+            {
+              key: "c",
+              text: "Hình [A] là hoạt động thở ra, [B] là hoạt động hít vào.",
+              answer: false,
+              explanation: "Hình A là hít vào, B là thở ra theo chiều mũi tên không khí."
+            },
+            {
+              key: "d",
+              text: "Khi hít vào, không khí giàu O₂ vào phổi và túi khí trước.",
+              answer: false,
+              explanation: ""
+            }
+          ]
+        },
+        {
+          id: 4,
+          stem: "Câu 4. Trong quá trình tiêu hóa, các enzyme tác động lên các chất dinh dưỡng khác nhau trong thức ăn để tạo thành các chất đơn giản mà cơ thể có thể hấp thụ được. Bảng bên mô tả loại chất dinh dưỡng, enzyme tác động và chất đơn giản được tạo thành tương ứng. Hãy cho biết mỗi nhận định sau đây đúng hay sai?",
+          statements: [
+            {
+              key: "a",
+              text: "(1) là enzyme lipase, (6) là enzyme protease.",
+              answer: false,
+              explanation: "Ngược lại: (1) là protease, (6) là lipase."
+            },
+            {
+              key: "b",
+              text: "(3) là chất dinh dưỡng thuộc nhóm đường đôi.",
+              answer: false,
+              explanation: "Tinh bột là polysaccharide/đường đa."
+            },
+            {
+              key: "c",
+              text: "(2) là amino acid, (4) là phân tử đường đơn (monosaccharide).",
+              answer: false,
+              explanation: ""
+            },
+            {
+              key: "d",
+              text: "(5) là chất dinh dưỡng thuộc nhóm chất béo.",
+              answer: true,
+              explanation: ""
+            }
+          ]
+        },
+        {
+          id: 5,
+          stem: "Câu 5. Hình bên mô tả một bố trí thí nghiệm để tìm hiểu quá trình sinh lí của một con chuột. Thí nghiệm được thiết kế đúng quy trình. Phân tích hình và xác định đúng hay sai cho mỗi nhận định sau đây:",
+          statements: [
+            {
+              key: "a",
+              text: "Mục đích của thí nghiệm là phát hiện hô hấp ở con chuột thông qua việc thải CO₂.",
+              answer: true,
+              explanation: ""
+            },
+            {
+              key: "b",
+              text: "Một lượng vôi xút được chuyển thành CaCO₃.",
+              answer: true,
+              explanation: ""
+            },
+            {
+              key: "c",
+              text: "Kết quả của thí nghiệm chính xác khi nước vôi trong ở bình A bị vẩn đục còn nước vôi trong ở bình B không bị vẩn đục.",
+              answer: false,
+              explanation: "Ngược lại: không khí vào bình A đã lọc CO₂ nên bình A không đục; chuột thải CO₂ nên bình B bị vẩn đục."
+            },
+            {
+              key: "d",
+              text: "Có thể tìm hiểu được quá trình sinh lí trên của con chuột nếu thay nước vôi trong ở bình A và bình B bằng dung dịch Ba(OH)₂.",
+              answer: true,
+              explanation: "Ba(OH)₂ cũng hấp thụ CO₂ tạo kết tủa trắng."
+            }
+          ]
+        },
+        {
+          id: 6,
+          stem: "Câu 6. Hình bên dưới mô tả các bộ phận của hệ dẫn truyền tim. Dựa vào những kiến thức đã học của mình về cấu tạo và hoạt động của hệ dẫn truyền tim, em hãy cho biết mỗi mệnh đề sau là đúng hay sai?",
+          statements: [
+            {
+              key: "a",
+              text: "[A] hoạt động làm cơ tâm nhĩ co.",
+              answer: true,
+              explanation: "Nút xoang nhĩ [A] phát xung làm tâm nhĩ co."
+            },
+            {
+              key: "b",
+              text: "[B] có khả năng tự phát xung theo chu kì.",
+              answer: false,
+              explanation: ""
+            },
+            {
+              key: "c",
+              text: "[C] là mạng Purkinje, [D] là bó His.",
+              answer: false,
+              explanation: "Ngược lại: [C] là bó His, [D] là mạng Purkinje."
+            },
+            {
+              key: "d",
+              text: "[D] lan truyền xung thần kinh từ dưới lên.",
+              answer: true,
+              explanation: ""
+            }
+          ]
+        },
+        {
+          id: 7,
+          stem: "Câu 7. Hình sau đây mô tả đường đi của máu trong hệ tuần hoàn hở. Quan sát và cho biết mệnh đề nào đúng, mệnh đề nào sai?",
+          statements: [
+            {
+              key: "a",
+              text: "[A] là tĩnh mạch, [B] là mao mạch.",
+              answer: false,
+              explanation: "Trong hệ tuần hoàn hở, [A] là động mạch, [B] là tĩnh mạch; giữa chúng là khoang máu/xoang cơ thể."
+            },
+            {
+              key: "b",
+              text: "Có một đoạn máu không chảy trong mạch kín.",
+              answer: true,
+              explanation: "Máu tràn vào xoang cơ thể."
+            },
+            {
+              key: "c",
+              text: "Dịch tuần hoàn là máu thuần túy không lẫn dịch mô.",
+              answer: false,
+              explanation: "Hệ tuần hoàn hở: dịch tuần hoàn là hỗn hợp máu – dịch mô."
+            },
+            {
+              key: "d",
+              text: "Dịch tuần hoàn trao đổi chất với tế bào qua mao mạch.",
+              answer: false,
+              explanation: "Trao đổi trực tiếp qua xoang cơ thể/không qua mao mạch."
+            }
+          ]
+        },
+        {
+          id: 8,
+          stem: "Câu 8. Vaccine phòng COVID-19 của AstraZeneca là loại vaccine phòng SARS-CoV-2... Hình trên mô tả quá trình sản xuất vaccine AstraZeneca. Khi nói về quá trình này, mỗi nhận định sau đây Đúng hay Sai?",
+          statements: [
+            {
+              key: "a",
+              text: "Virus SARS-CoV-2 đóng vai trò là vector virus chuyển gene vào cơ thể người.",
+              answer: false,
+              explanation: "Vector là virus gây bệnh cảm cúm ở tinh tinh đã làm yếu, không phải SARS-CoV-2."
+            },
+            {
+              key: "b",
+              text: "Kháng nguyên trong trường hợp này là các gene trong hệ gene của virus SARS-CoV-2.",
+              answer: false,
+              explanation: "Kháng nguyên là protein gai được tạo ra, gene chỉ là vật liệu di truyền."
+            },
+            {
+              key: "c",
+              text: "Vector virus xâm nhập tế bào cơ thể rồi điều khiển sản xuất tạo kháng nguyên, từ đó hệ miễn dịch sẽ đáp ứng với các kháng nguyên này hình thành miễn dịch chống lại kháng nguyên.",
+              answer: true,
+              explanation: ""
+            },
+            {
+              key: "d",
+              text: "Kháng thể được tạo ra sẽ làm bất hoạt protein gai của virus khiến chúng sẽ không thể hấp phụ (bám) và gây nhiễm cho các tế bào khác.",
+              answer: true,
+              explanation: ""
+            }
+          ]
+        },
+        {
+          id: 9,
+          stem: "Câu 9. Sơ đồ bên dưới mô tả các giai đoạn của phản ứng viêm. Dựa vào kiến thức đã học, em hãy cho biết phát biểu nào đúng, phát biểu nào sai?",
+          statements: [
+            {
+              key: "a",
+              text: "Chỗ viêm bị sưng đỏ là do các mạch máu bị giãn và lượng máu được tăng lên.",
+              answer: true,
+              explanation: ""
+            },
+            {
+              key: "b",
+              text: "[3] là tín hiệu hóa học được đại thực bào [1] tiết ra kích thích dưỡng bào (mast).",
+              answer: true,
+              explanation: ""
+            },
+            {
+              key: "c",
+              text: "[4] là lysozyme được các dưỡng bào tiết ra làm giãn và tăng tính thấm mạch máu.",
+              answer: false,
+              explanation: "Chất làm giãn mạch là histamin, không phải lysozyme."
+            },
+            {
+              key: "d",
+              text: "Mạch máu giãn làm tăng lượng hồng cầu [5] đến vùng bị tổn thương.",
+              answer: false,
+              explanation: "Tăng chủ yếu bạch cầu thực bào đến vùng tổn thương, không phải hồng cầu."
+            }
+          ]
+        },
+        {
+          id: 10,
+          stem: "Câu 10. Hình sau đây mô tả quá trình tiêu diệt mầm bệnh của một tế bào thực bào. Dựa vào những kiến thức đã học em hãy cho biết mỗi mệnh đề sau là đúng hay sai?",
+          statements: [
+            {
+              key: "a",
+              text: "Quá trình đưa tác nhân gây bệnh vào trong thực hiện theo cơ chế thực bào.",
+              answer: true,
+              explanation: ""
+            },
+            {
+              key: "b",
+              text: "Tế bào này có thể là bạch cầu trung tính hoặc đại thực bào.",
+              answer: true,
+              explanation: ""
+            },
+            {
+              key: "c",
+              text: "Các tác nhân gây bệnh sẽ được tiêu hóa bên trong lysosome nhờ enzyme thủy phân.",
+              answer: false,
+              explanation: ""
+            },
+            {
+              key: "d",
+              text: "Cấu trúc [A] là lysosome, [B] là không bào tiêu hóa, quá trình M là thực bào, quá trình N xuất bào.",
+              answer: false,
+              explanation: ""
+            }
+          ]
+        }
+      ];
+
+      /* =====================================================================
+         2. TRẠNG THÁI ỨNG DỤNG & BỘ ĐẾM THỜI GIAN THAM KHẢO (KHÔNG GIỚI HẠN)
+         ===================================================================== */
+      const AUTO_NEXT_MS = 1200;
+
+      const state = {
+        screen: "home", // "home" | "quiz" | "summary"
+        section: "mcq54", // "mcq54" | "tf10"
+        mode: "mcq", // "mcq" | "tf" (dùng cho phần 54 câu)
+        shuffleQuestions: false,
+        shuffleOptions: false,
+        questions: [],
+        currentIndex: 0,
+        answers: {}, // { [questionId]: { isCorrect: boolean, checkedKeys?: string[], selections?: Record<string, boolean>, correctCount?: number } }
+        feedback: null, // null | { isCorrect: boolean, ... }
+        autoTimer: null,
+        wrongList: [], // [{ question, mode, userAnswer, correctAnswer, stmtResults? }]
+        elapsedSeconds: 0,
+        clockTimer: null,
+        toast: null,
+        toastTimer: null,
+        showQuestionModal: false,
+        modalFilter: "all" // "all" | "56-60" | "tf10"
+      };
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatDuration(sec) {
+        const mins = Math.floor(sec / 60);
+        const rem = sec % 60;
+        return String(mins).padStart(2, "0") + ":" + String(rem).padStart(2, "0");
+      }
+
+      function showToast(msg) {
+        try {
+          if (state.toastTimer) clearTimeout(state.toastTimer);
+          state.toast = msg;
+          render();
+          state.toastTimer = setTimeout(() => {
+            state.toast = null;
+            render();
+          }, 2200);
+        } catch (_) {}
+      }
+
+      function clearAutoTimer() {
+        if (state.autoTimer) {
+          clearTimeout(state.autoTimer);
+          state.autoTimer = null;
+        }
+        state.feedback = null;
+      }
+
+      function ensureClock() {
+        if (!state.clockTimer) {
+          state.clockTimer = setInterval(() => {
+            if (state.screen === "quiz") {
+              state.elapsedSeconds += 1;
+              const el = document.getElementById("elapsed-clock");
+              if (el) {
+                el.textContent = "Đã làm: " + formatDuration(state.elapsedSeconds);
+              }
+            }
+          }, 1000);
+        }
+      }
+
+      function shuffleCopy(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function buildDeck(sourceList, forceNoShuffleQuestions) {
+        let deck = (sourceList || RAW_QUESTIONS).map((q) => ({
+          ...q,
+          displayOptions: Array.isArray(q.options)
+            ? (state.shuffleOptions ? shuffleCopy(q.options) : q.options.slice())
+            : [],
+          displayStatements: Array.isArray(q.statements)
+            ? (state.shuffleOptions ? shuffleCopy(q.statements) : q.statements.slice())
+            : []
+        }));
+        if (state.shuffleQuestions && !forceNoShuffleQuestions) {
+          deck = shuffleCopy(deck);
+        }
+        return deck;
+      }
+
+      function recordWrong(q, mode, userAnswer) {
+        const correctOpt = q.options.find((o) => o.key === q.correctKey);
+        const correctAnswer = correctOpt ? `${correctOpt.key}. ${correctOpt.text}` : q.correctKey;
+        state.wrongList = state.wrongList.filter((item) => item.question.id !== q.id);
+        state.wrongList.push({
+          question: q,
+          mode: mode,
+          userAnswer: userAnswer,
+          correctAnswer: correctAnswer
+        });
+      }
+
+      function removeWrong(questionId) {
+        state.wrongList = state.wrongList.filter((item) => item.question.id !== questionId);
+      }
+
+      /* =====================================================================
+         3. ĐIỀU HƯỚNG & CHẤM ĐIỂM
+         ===================================================================== */
+      window.appActions = {
+        setMode(mode) {
+          state.mode = mode === "tf" ? "tf" : "mcq";
+          render();
+        },
+        toggleShuffleQuestions() {
+          state.shuffleQuestions = !state.shuffleQuestions;
+          if (state.screen === "quiz") {
+            const sourcePool = state.section === "tf10" ? TRUE_FALSE_QUESTIONS : RAW_QUESTIONS;
+            const base = state.questions
+              .map((item) => sourcePool.find((r) => r.id === item.id))
+              .filter(Boolean);
+            if (state.section === "tf10") {
+              this.startTfSection(base, true);
+            } else {
+              this.startQuiz(base, true);
+            }
+            showToast(state.shuffleQuestions ? "Đã bật xáo thứ tự câu hỏi" : "Đã tắt xáo thứ tự câu hỏi");
+          } else {
+            render();
+          }
+        },
+        toggleShuffleOptions() {
+          state.shuffleOptions = !state.shuffleOptions;
+          if (state.screen === "quiz") {
+            const sourcePool = state.section === "tf10" ? TRUE_FALSE_QUESTIONS : RAW_QUESTIONS;
+            const base = state.questions
+              .map((item) => sourcePool.find((r) => r.id === item.id))
+              .filter(Boolean);
+            if (state.section === "tf10") {
+              this.startTfSection(base, true);
+            } else {
+              this.startQuiz(base, true);
+            }
+            showToast(state.shuffleOptions ? "Đã bật xáo đáp án / ý trả lời" : "Đã tắt xáo đáp án / ý trả lời");
+          } else {
+            render();
+          }
+        },
+        openQuestionModal(filterMode) {
+          state.modalFilter = filterMode || "all";
+          state.showQuestionModal = true;
+          render();
+        },
+        closeQuestionModal() {
+          state.showQuestionModal = false;
+          render();
+        },
+        setModalFilter(filterMode) {
+          state.modalFilter = filterMode;
+          render();
+        },
+        jumpToQuestionId(questionId) {
+          clearAutoTimer();
+          state.showQuestionModal = false;
+
+          // Nếu đang ở màn hình làm bài phần 54 câu và câu hỏi có sẵn trong danh sách hiện tại thì nhảy tới ngay
+          if (state.screen === "quiz" && state.section === "mcq54" && state.questions.length > 0) {
+            const foundIdx = state.questions.findIndex((q) => q.id === questionId);
+            if (foundIdx >= 0) {
+              state.currentIndex = foundIdx;
+              render();
+              window.scrollTo(0, 0);
+              return;
+            }
+          }
+
+          // Nếu đang ở trang chủ hoặc tổng kết: khởi tạo bộ 54 câu theo đúng thứ tự và mở ngay câu đã chọn
+          state.section = "mcq54";
+          state.questions = buildDeck(RAW_QUESTIONS, true);
+          const idx = state.questions.findIndex((q) => q.id === questionId);
+          state.currentIndex = idx >= 0 ? idx : 0;
+          state.answers = {};
+          state.wrongList = [];
+          state.elapsedSeconds = 0;
+          state.screen = "quiz";
+          ensureClock();
+          render();
+          window.scrollTo(0, 0);
+        },
+        jumpToTfQuestionId(questionId) {
+          clearAutoTimer();
+          state.showQuestionModal = false;
+
+          if (state.screen === "quiz" && state.section === "tf10" && state.questions.length > 0) {
+            const foundIdx = state.questions.findIndex((q) => q.id === questionId);
+            if (foundIdx >= 0) {
+              state.currentIndex = foundIdx;
+              render();
+              window.scrollTo(0, 0);
+              return;
+            }
+          }
+
+          state.section = "tf10";
+          state.questions = buildDeck(TRUE_FALSE_QUESTIONS, true);
+          const idx = state.questions.findIndex((q) => q.id === questionId);
+          state.currentIndex = idx >= 0 ? idx : 0;
+          state.answers = {};
+          state.wrongList = [];
+          state.elapsedSeconds = 0;
+          state.screen = "quiz";
+          ensureClock();
+          render();
+          window.scrollTo(0, 0);
+        },
+        startQuiz(customList, keepElapsed, forceNoShuffleQuestions) {
+          clearAutoTimer();
+          state.showQuestionModal = false;
+          state.section = "mcq54";
+          state.questions = buildDeck(customList || RAW_QUESTIONS, forceNoShuffleQuestions);
+          state.currentIndex = 0;
+          state.answers = {};
+          state.wrongList = [];
+          if (!keepElapsed) {
+            state.elapsedSeconds = 0;
+          }
+          state.screen = "quiz";
+          ensureClock();
+          render();
+          window.scrollTo(0, 0);
+        },
+        startTfSection(customList, keepElapsed, forceNoShuffleQuestions) {
+          clearAutoTimer();
+          state.showQuestionModal = false;
+          state.section = "tf10";
+          state.questions = buildDeck(customList || TRUE_FALSE_QUESTIONS, forceNoShuffleQuestions);
+          state.currentIndex = 0;
+          state.answers = {};
+          state.wrongList = [];
+          if (!keepElapsed) {
+            state.elapsedSeconds = 0;
+          }
+          state.screen = "quiz";
+          ensureClock();
+          render();
+          window.scrollTo(0, 0);
+        },
+        startOnlyNewQuestions() {
+          const newList = RAW_QUESTIONS.filter((q) => q.id >= 56);
+          this.startQuiz(newList, false, true);
+        },
+        goHome() {
+          clearAutoTimer();
+          state.showQuestionModal = false;
+          state.screen = "home";
+          render();
+          window.scrollTo(0, 0);
+        },
+        goSummary() {
+          clearAutoTimer();
+          state.showQuestionModal = false;
+          state.screen = "summary";
+          render();
+          window.scrollTo(0, 0);
+        },
+        selectMcq(selectedKey) {
+          if (state.feedback) return;
+          const q = state.questions[state.currentIndex];
+          if (!q) return;
+
+          const isCorrect = selectedKey === q.correctKey;
+          state.answers[q.id] = { isCorrect: isCorrect, selectedKey: selectedKey };
+
+          const pickedOpt = q.options.find((o) => o.key === selectedKey);
+          const pickedText = pickedOpt ? `${pickedOpt.key}. ${pickedOpt.text}` : selectedKey;
+
+          if (isCorrect) {
+            removeWrong(q.id);
+          } else {
+            recordWrong(q, "mcq", pickedText);
+          }
+
+          state.feedback = {
+            isCorrect: isCorrect,
+            selectedKey: selectedKey,
+            correctKey: q.correctKey
+          };
+          render();
+
+          if (isCorrect) {
+            state.autoTimer = setTimeout(() => {
+              this.nextQuestion();
+            }, AUTO_NEXT_MS);
+          }
+        },
+        toggleTfOption(key) {
+          if (state.feedback) return;
+          const q = state.questions[state.currentIndex];
+          if (!q) return;
+
+          const prev = state.answers[q.id] || { checkedKeys: [], isCorrect: false };
+          const currentChecked = Array.isArray(prev.checkedKeys) ? prev.checkedKeys.slice() : [];
+          const idx = currentChecked.indexOf(key);
+          if (idx >= 0) {
+            currentChecked.splice(idx, 1);
+          } else {
+            currentChecked.push(key);
+          }
+
+          state.answers[q.id] = {
+            checkedKeys: currentChecked,
+            isCorrect: false
+          };
+          render();
+        },
+        checkTfAnswer() {
+          if (state.feedback) return;
+          const q = state.questions[state.currentIndex];
+          if (!q) return;
+
+          const prev = state.answers[q.id] || { checkedKeys: [], isCorrect: false };
+          const checkedKeys = Array.isArray(prev.checkedKeys) ? prev.checkedKeys : [];
+
+          // Người dùng chỉ cần tích vào đáp án đúng (sai không cần tích)
+          const isCorrect = checkedKeys.length === 1 && checkedKeys[0] === q.correctKey;
+          state.answers[q.id] = {
+            checkedKeys: checkedKeys,
+            isCorrect: isCorrect
+          };
+
+          const userSummary = checkedKeys.length > 0
+            ? checkedKeys.map((k) => {
+                const opt = q.options.find((o) => o.key === k);
+                return opt ? `${opt.key}. ${opt.text}` : k;
+              }).join(", ")
+            : "(Chưa tích đáp án nào)";
+
+          if (isCorrect) {
+            removeWrong(q.id);
+          } else {
+            recordWrong(q, "tf", userSummary);
+          }
+
+          state.feedback = {
+            isCorrect: isCorrect,
+            checkedKeys: checkedKeys,
+            correctKey: q.correctKey
+          };
+          render();
+
+          if (isCorrect) {
+            state.autoTimer = setTimeout(() => {
+              this.nextQuestion();
+            }, AUTO_NEXT_MS);
+          }
+        },
+        setTfStatement(stmtKey, boolVal) {
+          if (state.feedback) return;
+          const q = state.questions[state.currentIndex];
+          if (!q) return;
+
+          const prev = state.answers[q.id] || { selections: {}, isCorrect: false, correctCount: 0 };
+          const nextSelections = { ...(prev.selections || {}), [stmtKey]: boolVal };
+          state.answers[q.id] = {
+            selections: nextSelections,
+            isCorrect: false,
+            correctCount: 0
+          };
+          render();
+        },
+        checkTfSectionAnswer() {
+          if (state.feedback) return;
+          const q = state.questions[state.currentIndex];
+          if (!q) return;
+
+          const prev = state.answers[q.id] || { selections: {} };
+          const selections = prev.selections || {};
+
+          const stmtList = Array.isArray(q.displayStatements) && q.displayStatements.length > 0
+            ? q.displayStatements
+            : q.statements;
+
+          const unanswered = stmtList.filter((s) => typeof selections[s.key] !== "boolean");
+          if (unanswered.length > 0) {
+            showToast("Vui lòng chọn Đúng hoặc Sai cho cả 4 ý (a, b, c, d)");
+            return;
+          }
+
+          let correctCount = 0;
+          const stmtResults = stmtList.map((s) => {
+            const picked = selections[s.key];
+            const ok = picked === s.answer;
+            if (ok) correctCount += 1;
+            return {
+              key: s.key,
+              text: s.text,
+              picked: picked,
+              expected: s.answer,
+              ok: ok,
+              explanation: s.explanation
+            };
+          });
+
+          const isAllCorrect = correctCount === q.statements.length;
+          state.answers[q.id] = {
+            selections: selections,
+            isCorrect: isAllCorrect,
+            correctCount: correctCount
+          };
+
+          if (isAllCorrect) {
+            removeWrong(q.id);
+          } else {
+            const userSummary = stmtResults
+              .map((r) => `${r.key}) ${r.picked ? "ĐÚNG" : "SAI"}${r.ok ? " ✓" : " ✕"}`)
+              .join(" • ");
+            const correctSummary = stmtResults
+              .map((r) => `${r.key}) ${r.expected ? "ĐÚNG" : "SAI"}`)
+              .join(" • ");
+
+            state.wrongList = state.wrongList.filter((item) => item.question.id !== q.id);
+            state.wrongList.push({
+              question: q,
+              mode: "tf10",
+              userAnswer: userSummary,
+              correctAnswer: correctSummary,
+              stmtResults: stmtResults
+            });
+          }
+
+          state.feedback = {
+            isCorrect: isAllCorrect,
+            correctCount: correctCount,
+            totalStatements: q.statements.length,
+            stmtResults: stmtResults
+          };
+          render();
+
+          if (isAllCorrect) {
+            state.autoTimer = setTimeout(() => {
+              this.nextQuestion();
+            }, AUTO_NEXT_MS);
+          }
+        },
+        nextQuestion() {
+          clearAutoTimer();
+          if (state.currentIndex + 1 < state.questions.length) {
+            state.currentIndex += 1;
+            render();
+            window.scrollTo(0, 0);
+          } else {
+            this.goSummary();
+          }
+        },
+        retryWrongQuestions() {
+          const sourcePool = state.section === "tf10" ? TRUE_FALSE_QUESTIONS : RAW_QUESTIONS;
+          const wrongQuestions = state.wrongList
+            .map((item) => sourcePool.find((r) => r.id === item.question.id))
+            .filter(Boolean);
+          if (wrongQuestions.length > 0) {
+            if (state.section === "tf10") {
+              this.startTfSection(wrongQuestions, false);
+            } else {
+              this.startQuiz(wrongQuestions, false);
+            }
+          }
+        }
+      };
+
+      /* =====================================================================
+         4. DỰNG GIAO DIỆN (RENDER)
+         ===================================================================== */
+      function renderTopbar() {
+        let modeText = state.mode === "mcq"
+          ? "Phần 1: Trắc nghiệm (54 câu)"
+          : "Phần 1: Tích đáp án đúng (54 câu)";
+        if (state.screen !== "home" && state.section === "tf10") {
+          modeText = "Phần 2: Đúng / Sai (10 câu • 40 ý)";
+        }
+
+        return `
+          <header class="topbar">
+            <div class="topbar-inner">
+              <button type="button" class="brand-btn" onclick="appActions.goHome()">
+                <span class="brand-logo">Q</span>
+                <span>
+                  <span class="brand-title">Quizizz Sinh Học (54 Câu + 10 Đúng/Sai)</span>
+                  <span class="brand-sub">${escapeHtml(modeText)}</span>
+                </span>
+              </button>
+
+              <div class="topbar-meta">
+                <span class="pill pill-time">
+                  <span class="dot-live"></span>
+                  Không giới hạn thời gian
+                </span>
+                <button type="button" class="btn-highlight" onclick="appActions.openQuestionModal('all')">
+                  Danh sách câu hỏi
+                </button>
+                ${state.screen === "quiz" ? `
+                  <span id="elapsed-clock" class="pill">Đã làm: ${formatDuration(state.elapsedSeconds)}</span>
+                ` : ""}
+                ${state.screen !== "home" ? `
+                  <button type="button" class="btn-ghost" onclick="appActions.goHome()">Trang chủ</button>
+                ` : ""}
+              </div>
+            </div>
+          </header>
+        `;
+      }
+
+      function renderQuestionModal() {
+        if (!state.showQuestionModal) return "";
+
+        let listHtml = "";
+        if (state.modalFilter === "tf10") {
+          listHtml = TRUE_FALSE_QUESTIONS.map((q) => {
+            const stmtsHtml = q.statements.map((s) => `
+              <div style="font-size:13px; margin-top:6px; padding:6px 10px; border-radius:8px; background:rgba(255,255,255,0.04);">
+                <strong>${escapeHtml(s.key)})</strong> ${escapeHtml(s.text)}
+                <span style="margin-left:6px; font-weight:800; color:${s.answer ? "#6ee7b7" : "#fda4af"};">
+                  → ${s.answer ? "ĐÚNG" : "SAI"}
+                </span>
+                ${s.explanation ? `<div style="font-size:12px; color:#fde68a; margin-top:2px;">(${escapeHtml(s.explanation)})</div>` : ""}
+              </div>
+            `).join("");
+
+            return `
+              <div class="q-list-item new-badge-card">
+                <div class="q-list-info">
+                  <span class="tag-chip tag-checked" style="display:inline-block; margin-bottom:6px;">Phần Đúng / Sai • Câu ${q.id}</span>
+                  <div class="q-list-stem">${escapeHtml(q.stem)}</div>
+                  ${stmtsHtml}
+                </div>
+                <button type="button" class="btn-highlight" onclick="appActions.jumpToTfQuestionId(${q.id})">
+                  Làm câu này →
+                </button>
+              </div>
+            `;
+          }).join("");
+        } else {
+          const filtered = state.modalFilter === "56-60"
+            ? RAW_QUESTIONS.filter((q) => q.id >= 56)
+            : RAW_QUESTIONS;
+
+          listHtml = filtered.map((q) => {
+            const correctOpt = q.options.find((o) => o.key === q.correctKey);
+            const correctLabel = correctOpt ? `${correctOpt.key}. ${correctOpt.text}` : q.correctKey;
+            const isNew = q.id >= 56;
+
+            return `
+              <div class="q-list-item ${isNew ? "new-badge-card" : ""}">
+                <div class="q-list-info">
+                  ${isNew ? `<span class="tag-chip tag-checked" style="display:inline-block; margin-bottom:6px;">Câu mới thêm (Câu ${q.id})</span>` : ""}
+                  <div class="q-list-stem">${escapeHtml(q.stem)}</div>
+                  <div class="q-list-ans">Đáp án đúng: ${escapeHtml(correctLabel)}</div>
+                  ${q.note ? `<div class="note-box" style="margin-top:8px;">${escapeHtml(q.note)}</div>` : ""}
+                </div>
+                <button type="button" class="btn-highlight" onclick="appActions.jumpToQuestionId(${q.id})">
+                  Làm câu này →
+                </button>
+              </div>
+            `;
+          }).join("");
+        }
+
+        return `
+          <div class="modal-backdrop" onclick="if(event.target === this) appActions.closeQuestionModal()">
+            <div class="modal-panel">
+              <div class="modal-header">
+                <div>
+                  <div style="font-size:18px; font-weight:900;">Danh sách câu hỏi (54 câu Trắc nghiệm &amp; 10 câu Đúng/Sai)</div>
+                  <div style="font-size:12.5px; color:var(--text-muted);">Bấm vào bất kỳ câu nào để nhảy thẳng tới câu đó kiểm tra ngay</div>
+                </div>
+                <button type="button" class="btn-ghost" onclick="appActions.closeQuestionModal()">Đóng ✕</button>
+              </div>
+
+              <div class="modal-filters">
+                <button
+                  type="button"
+                  class="filter-chip ${state.modalFilter === "all" ? "active" : ""}"
+                  onclick="appActions.setModalFilter('all')"
+                >
+                  Phần 1: 54 câu
+                </button>
+                <button
+                  type="button"
+                  class="filter-chip ${state.modalFilter === "56-60" ? "active" : ""}"
+                  onclick="appActions.setModalFilter('56-60')"
+                >
+                  Câu 56 – 60 (5 câu mới)
+                </button>
+                <button
+                  type="button"
+                  class="filter-chip ${state.modalFilter === "tf10" ? "active" : ""}"
+                  onclick="appActions.setModalFilter('tf10')"
+                >
+                  Phần 2: 10 câu Đúng / Sai
+                </button>
+                ${state.modalFilter === "tf10" ? `
+                  <button
+                    type="button"
+                    class="btn-success"
+                    style="padding:7px 13px; font-size:12px; margin-left:auto;"
+                    onclick="appActions.startTfSection()"
+                  >
+                    Làm 10 câu Đúng / Sai →
+                  </button>
+                ` : `
+                  <button
+                    type="button"
+                    class="btn-success"
+                    style="padding:7px 13px; font-size:12px; margin-left:auto;"
+                    onclick="appActions.startOnlyNewQuestions()"
+                  >
+                    Luyện riêng Câu 56–60 →
+                  </button>
+                `}
+              </div>
+
+              <div class="modal-body">
+                ${listHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderHome() {
+        const isMcq = state.mode === "mcq";
+        return `
+          <main class="main-container">
+            <div class="card">
+              <div class="badge-top">54 Câu Hỏi Đề Cương (Câu 1–49 &amp; Câu 56–60) • Không Giới Hạn Thời Gian</div>
+              <h1 class="hero-title">Ôn Tập Sinh Học Chuẩn Quizizz</h1>
+              <p class="hero-desc">
+                Đầy đủ 54 câu hỏi giữ nguyên văn nội dung đề cương. Chọn đáp án đúng sẽ tự chuyển câu sau 1,2 giây; chọn sai sẽ dừng lại ngay để bạn xem đáp án đúng và ôn tập ở cuối bài.
+              </p>
+
+              <span class="section-label">Chọn chế độ chơi</span>
+              <div class="grid-2" style="margin-bottom: 22px;">
+                <button
+                  type="button"
+                  class="mode-card ${isMcq ? "selected-mcq" : ""}"
+                  onclick="appActions.setMode('mcq')"
+                >
+                  <span class="mode-icon">ABCD</span>
+                  <span>
+                    <span class="mode-name" style="display:block;">Trắc nghiệm (Tự qua câu khi đúng)</span>
+                    <span class="mode-text" style="display:block;">
+                      Chọn 1 đáp án A/B/C/D. Đúng tự chuyển câu sau 1,2s; sai dừng lại xem đáp án đúng.
+                    </span>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="mode-card ${!isMcq ? "selected-tf" : ""}"
+                  onclick="appActions.setMode('tf')"
+                >
+                  <span class="mode-icon">✓</span>
+                  <span>
+                    <span class="mode-name" style="display:block;">Đúng / Sai (Chỉ cần tích đáp án đúng)</span>
+                    <span class="mode-text" style="display:block;">
+                      Chỉ cần tích vào ô của đáp án đúng (câu sai không cần tích) rồi bấm Kiểm tra.
+                    </span>
+                  </span>
+                </button>
+              </div>
+
+              <span class="section-label">Tùy chọn xáo trộn</span>
+              <div class="grid-2" style="margin-bottom: 26px;">
+                <button
+                  type="button"
+                  class="toggle-box"
+                  onclick="appActions.toggleShuffleQuestions()"
+                >
+                  <span>
+                    <span style="display:block; font-weight:800; font-size:14px;">Xáo thứ tự câu hỏi</span>
+                    <span style="display:block; font-size:12px; color:var(--text-muted);">Đảo ngẫu nhiên vị trí các câu</span>
+                  </span>
+                  <span class="switch-ui ${state.shuffleQuestions ? "on" : ""}"></span>
+                </button>
+
+                <button
+                  type="button"
+                  class="toggle-box"
+                  onclick="appActions.toggleShuffleOptions()"
+                >
+                  <span>
+                    <span style="display:block; font-weight:800; font-size:14px;">Xáo thứ tự đáp án</span>
+                    <span style="display:block; font-size:12px; color:var(--text-muted);">Đảo ngẫu nhiên các phương án / ý a, b, c, d</span>
+                  </span>
+                  <span class="switch-ui ${state.shuffleOptions ? "on" : ""}"></span>
+                </button>
+              </div>
+
+              <div class="action-bar-home">
+                <button
+                  type="button"
+                  class="btn-primary"
+                  onclick="appActions.startQuiz()"
+                >
+                  Bắt đầu làm Phần 1 (54 câu) →
+                </button>
+                <button
+                  type="button"
+                  class="btn-secondary"
+                  onclick="appActions.openQuestionModal('56-60')"
+                >
+                  Xem nhanh Câu 56–60
+                </button>
+              </div>
+            </div>
+
+            <div class="card part-card-tf">
+              <div class="badge-top badge-top-tf">Phần 2 (Tách Riêng) • 10 Câu Hỏi Đúng / Sai (40 Ý a, b, c, d)</div>
+              <h2 style="margin:0 0 8px; font-size:24px; font-weight:900;">
+                Phần Đúng / Sai — 10 Câu Nhận Định (a, b, c, d)
+              </h2>
+              <p class="hero-desc" style="margin-bottom:20px;">
+                Mỗi câu gồm 4 mệnh đề a, b, c, d (Tiêu hóa, Hô hấp ở chim, Thí nghiệm hô hấp ở chuột, Hệ dẫn truyền tim, Hệ tuần hoàn hở, Vaccine AstraZeneca, Phản ứng viêm, Thực bào). Chọn <strong>Đúng</strong> hoặc <strong>Sai</strong> cho từng ý rồi bấm <strong>Kiểm tra</strong> để xem giải thích chi tiết.
+              </p>
+
+              <div class="action-bar-home">
+                <button
+                  type="button"
+                  class="btn-success"
+                  style="flex:2; min-width:220px; padding:15px 26px; font-size:16px; font-weight:900;"
+                  onclick="appActions.startTfSection()"
+                >
+                  Bắt đầu làm Phần 2 (10 câu Đúng / Sai) →
+                </button>
+                <button
+                  type="button"
+                  class="btn-secondary"
+                  onclick="appActions.openQuestionModal('tf10')"
+                >
+                  Xem danh sách 10 câu Đúng / Sai
+                </button>
+              </div>
+            </div>
+          </main>
+        `;
+      }
+
+      function renderTfSectionQuiz(q, currentNum, total, isLast, pct) {
+        const fb = state.feedback;
+        const ansRecord = state.answers[q.id] || { selections: {} };
+        const selections = ansRecord.selections || {};
+        const stmtList = Array.isArray(q.displayStatements) && q.displayStatements.length > 0
+          ? q.displayStatements
+          : q.statements;
+        const pickedCount = stmtList.filter((s) => typeof selections[s.key] === "boolean").length;
+
+        const statementsHtml = stmtList.map((stmt) => {
+          const pickedVal = selections[stmt.key];
+          const res = fb && fb.stmtResults ? fb.stmtResults.find((r) => r.key === stmt.key) : null;
+
+          let rowCls = "tf-statement-row";
+          if (res) {
+            rowCls += res.ok ? " stmt-correct" : " stmt-wrong";
+          }
+
+          const trueCls = "tf-choice-btn" + (pickedVal === true ? " picked-true" : "");
+          const falseCls = "tf-choice-btn" + (pickedVal === false ? " picked-false" : "");
+
+          let fbHtml = "";
+          if (res) {
+            fbHtml = `
+              <div class="tf-stmt-feedback">
+                <div style="font-weight:800; color:${res.ok ? "#6ee7b7" : "#fda4af"};">
+                  ${res.ok ? "✓ Chính xác" : "✕ Chưa đúng"} • Đáp án chuẩn: <strong>${res.expected ? "ĐÚNG" : "SAI"}</strong>
+                </div>
+                ${res.explanation ? `<div class="tf-stmt-explain">Giải thích: ${escapeHtml(res.explanation)}</div>` : ""}
+              </div>
+            `;
+          }
+
+          return `
+            <div class="${rowCls}">
+              <div class="tf-stmt-top">
+                <div class="tf-stmt-text">
+                  <span class="tf-key-pill">${escapeHtml(stmt.key)})</span>
+                  <span>${escapeHtml(stmt.text)}</span>
+                </div>
+                <div class="tf-choice-group">
+                  <button
+                    type="button"
+                    class="${trueCls}"
+                    ${fb ? "disabled" : `onclick="appActions.setTfStatement('${stmt.key}', true)"`}
+                  >
+                    Đúng
+                  </button>
+                  <button
+                    type="button"
+                    class="${falseCls}"
+                    ${fb ? "disabled" : `onclick="appActions.setTfStatement('${stmt.key}', false)"`}
+                  >
+                    Sai
+                  </button>
+                </div>
+              </div>
+              ${fbHtml}
+            </div>
+          `;
+        }).join("");
+
+        let feedbackHtml = "";
+        if (fb) {
+          if (fb.isCorrect) {
+            feedbackHtml = `
+              <div class="feedback-box feedback-correct">
+                <div class="feedback-body">
+                  <div style="font-weight:800; color:#6ee7b7;">
+                    ✓ Xuất sắc! Đúng cả 4/4 ý. Đang tự động chuyển câu sau 1,2 giây...
+                  </div>
+                  <button type="button" class="btn-ghost" onclick="appActions.nextQuestion()">
+                    ${isLast ? "Xem kết quả →" : "Câu tiếp theo →"}
+                  </button>
+                </div>
+                <div class="auto-bar-track">
+                  <div class="auto-bar-fill"></div>
+                </div>
+              </div>
+            `;
+          } else {
+            feedbackHtml = `
+              <div class="feedback-box feedback-wrong">
+                <div style="font-weight:900; font-size:16px; color:#fda4af;">
+                  ✕ Bạn làm đúng ${fb.correctCount} / ${fb.totalStatements} ý. Hãy xem đáp án &amp; giải thích từng ý ở trên!
+                </div>
+                <div style="margin-top:16px; text-align:right;">
+                  <button type="button" class="btn-primary" onclick="appActions.nextQuestion()">
+                    ${isLast ? "Xem kết quả →" : "Câu tiếp theo →"}
+                  </button>
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        return `
+          <main class="main-container">
+            <div class="progress-wrap">
+              <div class="progress-header">
+                <span class="pill">Phần Đúng / Sai • Câu ${currentNum} / ${total}</span>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button
+                    type="button"
+                    class="btn-ghost ${state.shuffleQuestions ? "active-toggle" : ""}"
+                    onclick="appActions.toggleShuffleQuestions()"
+                  >
+                    Xáo câu: ${state.shuffleQuestions ? "Bật" : "Tắt"}
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-ghost ${state.shuffleOptions ? "active-toggle" : ""}"
+                    onclick="appActions.toggleShuffleOptions()"
+                  >
+                    Xáo ý: ${state.shuffleOptions ? "Bật" : "Tắt"}
+                  </button>
+                  <button type="button" class="btn-ghost" onclick="appActions.goSummary()">
+                    Kết thúc bài
+                  </button>
+                </div>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width:${pct}%;"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="question-stem">${escapeHtml(q.stem)}</h2>
+              <div class="tf-statement-list">
+                ${statementsHtml}
+              </div>
+
+              ${!fb ? `
+                <div class="tf-submit-row">
+                  <span style="font-size:13px; color:var(--text-muted);">
+                    Đã chọn ${pickedCount} / ${q.statements.length} ý (chọn Đúng hoặc Sai cho cả 4 ý rồi bấm Kiểm tra).
+                  </span>
+                  <button type="button" class="btn-success" onclick="appActions.checkTfSectionAnswer()">
+                    Kiểm tra đáp án
+                  </button>
+                </div>
+              ` : ""}
+
+              ${feedbackHtml}
+            </div>
+          </main>
+        `;
+      }
+
+      function renderQuiz() {
+        const q = state.questions[state.currentIndex];
+        if (!q) {
+          return renderSummary();
+        }
+
+        const total = state.questions.length;
+        const currentNum = state.currentIndex + 1;
+        const isLast = currentNum === total;
+        const pct = Math.round((currentNum / total) * 100);
+
+        if (state.section === "tf10") {
+          return renderTfSectionQuiz(q, currentNum, total, isLast, pct);
+        }
+        const isMcq = state.mode === "mcq";
+        const fb = state.feedback;
+        const tfRecord = state.answers[q.id] || { checkedKeys: [] };
+        const checkedKeys = Array.isArray(tfRecord.checkedKeys) ? tfRecord.checkedKeys : [];
+
+        const correctOpt = q.options.find((o) => o.key === q.correctKey);
+        const correctText = correctOpt ? `${correctOpt.key}. ${correctOpt.text}` : q.correctKey;
+
+        let optionsHtml = "";
+        if (isMcq) {
+          optionsHtml = q.displayOptions.map((opt, idx) => {
+            let cls = "option-btn";
+            let chipHtml = "";
+
+            if (fb) {
+              if (opt.key === fb.correctKey) {
+                cls += " opt-correct";
+                chipHtml = `<span class="tag-chip tag-correct">Đáp án đúng ✓</span>`;
+              } else if (opt.key === fb.selectedKey && !fb.isCorrect) {
+                cls += " opt-wrong";
+                chipHtml = `<span class="tag-chip tag-wrong">Bạn chọn ✕</span>`;
+              } else {
+                cls += " opt-dimmed";
+              }
+            }
+
+            return `
+              <button
+                type="button"
+                class="${cls}"
+                ${fb ? "disabled" : `onclick="appActions.selectMcq('${opt.key}')"`}
+              >
+                <span class="opt-badge badge-${idx % 4}">${escapeHtml(opt.key)}</span>
+                <span class="opt-text">${escapeHtml(opt.text)}</span>
+                ${chipHtml}
+              </button>
+            `;
+          }).join("");
+        } else {
+          optionsHtml = q.displayOptions.map((opt, idx) => {
+            const isChecked = checkedKeys.indexOf(opt.key) >= 0;
+            let cls = "option-btn";
+            let chipHtml = "";
+
+            if (!fb) {
+              if (isChecked) {
+                cls += " tf-checked";
+                chipHtml = `<span class="tag-chip tag-checked">Đã tích Đúng</span>`;
+              }
+            } else {
+              const isRightOption = opt.key === fb.correctKey;
+              if (isRightOption) {
+                cls += " opt-correct";
+                chipHtml = `<span class="tag-chip tag-correct">Đáp án đúng ✓</span>`;
+              } else if (isChecked && !isRightOption) {
+                cls += " opt-wrong";
+                chipHtml = `<span class="tag-chip tag-wrong">Tích sai ✕</span>`;
+              } else {
+                cls += " opt-dimmed";
+              }
+            }
+
+            return `
+              <button
+                type="button"
+                class="${cls}"
+                ${fb ? "disabled" : `onclick="appActions.toggleTfOption('${opt.key}')"`}
+              >
+                <span class="tf-checkbox">✓</span>
+                <span class="opt-badge badge-${idx % 4}">${escapeHtml(opt.key)}</span>
+                <span class="opt-text">${escapeHtml(opt.text)}</span>
+                ${chipHtml}
+              </button>
+            `;
+          }).join("");
+        }
+
+        let feedbackHtml = "";
+        if (fb) {
+          if (fb.isCorrect) {
+            feedbackHtml = `
+              <div class="feedback-box feedback-correct">
+                <div class="feedback-body">
+                  <div style="font-weight:800; color:#6ee7b7;">
+                    ✓ Chính xác! Đang tự động chuyển câu sau 1,2 giây...
+                  </div>
+                  <button type="button" class="btn-ghost" onclick="appActions.nextQuestion()">
+                    ${isLast ? "Xem kết quả →" : "Câu tiếp theo →"}
+                  </button>
+                </div>
+                <div class="auto-bar-track">
+                  <div class="auto-bar-fill"></div>
+                </div>
+              </div>
+            `;
+          } else {
+            feedbackHtml = `
+              <div class="feedback-box feedback-wrong">
+                <div style="font-weight:900; font-size:16px; color:#fda4af;">
+                  ✕ Chưa đúng! Hãy xem đáp án đúng dưới đây:
+                </div>
+                <div class="answer-highlight">
+                  Đáp án đúng: ${escapeHtml(correctText)}
+                </div>
+                ${q.note ? `<div class="note-box">${escapeHtml(q.note)}</div>` : ""}
+                <div style="margin-top:16px; text-align:right;">
+                  <button type="button" class="btn-primary" onclick="appActions.nextQuestion()">
+                    ${isLast ? "Xem kết quả →" : "Câu tiếp theo →"}
+                  </button>
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        return `
+          <main class="main-container">
+            <div class="progress-wrap">
+              <div class="progress-header">
+                <span class="pill">Câu ${currentNum} / ${total}</span>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button
+                    type="button"
+                    class="btn-ghost ${state.shuffleQuestions ? "active-toggle" : ""}"
+                    onclick="appActions.toggleShuffleQuestions()"
+                  >
+                    Xáo câu: ${state.shuffleQuestions ? "Bật" : "Tắt"}
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-ghost ${state.shuffleOptions ? "active-toggle" : ""}"
+                    onclick="appActions.toggleShuffleOptions()"
+                  >
+                    Xáo đáp án: ${state.shuffleOptions ? "Bật" : "Tắt"}
+                  </button>
+                  <button type="button" class="btn-ghost" onclick="appActions.goSummary()">
+                    Kết thúc bài
+                  </button>
+                </div>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width:${pct}%;"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="question-stem">${escapeHtml(q.stem)}</h2>
+              <div class="options-list">
+                ${optionsHtml}
+              </div>
+
+              ${!isMcq && !fb ? `
+                <div class="tf-submit-row">
+                  <span style="font-size:13px; color:var(--text-muted);">
+                    Chỉ cần tích vào đáp án đúng (phương án sai không cần tích).
+                  </span>
+                  <button type="button" class="btn-success" onclick="appActions.checkTfAnswer()">
+                    Kiểm tra
+                  </button>
+                </div>
+              ` : ""}
+
+              ${feedbackHtml}
+            </div>
+          </main>
+        `;
+      }
+
+      function renderSummary() {
+        const isTfSection = state.section === "tf10";
+        const total = state.questions.length;
+        const correctCount = Object.values(state.answers).filter((a) => a && a.isCorrect).length;
+        const wrongCount = state.wrongList.length;
+        const rate = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+        const totalStatements = isTfSection ? total * 4 : 0;
+        const correctStatements = isTfSection
+          ? Object.values(state.answers).reduce((sum, a) => sum + (a && typeof a.correctCount === "number" ? a.correctCount : 0), 0)
+          : 0;
+
+        const wrongItemsHtml = wrongCount === 0
+          ? `
+            <div style="margin-top:14px; padding:18px; border-radius:14px; background:rgba(16,185,129,0.12); border:1px solid rgba(52,211,153,0.35); color:#a7f3d0; font-weight:700;">
+              Tuyệt vời! Bạn không có câu sai nào ở lượt làm này.
+            </div>
+          `
+          : state.wrongList.map((item, idx) => {
+            if (item.mode === "tf10" && Array.isArray(item.stmtResults)) {
+              const detailRows = item.stmtResults.map((r) => `
+                <div style="margin-top:8px; padding:10px 12px; border-radius:10px; background:${r.ok ? "rgba(16,185,129,0.12)" : "rgba(244,63,94,0.14)"}; border:1px solid ${r.ok ? "rgba(52,211,153,0.35)" : "rgba(251,113,133,0.4)"}; font-size:13.5px;">
+                  <div>
+                    <strong>${escapeHtml(r.key)})</strong> ${escapeHtml(r.text)}
+                  </div>
+                  <div style="margin-top:4px; font-weight:800; color:${r.ok ? "#6ee7b7" : "#fda4af"};">
+                    Bạn chọn: ${r.picked ? "ĐÚNG" : "SAI"} ${r.ok ? "✓" : `✕ (Đáp án đúng: ${r.expected ? "ĐÚNG" : "SAI"})`}
+                  </div>
+                  ${r.explanation ? `<div style="margin-top:4px; color:#fde68a; font-size:12.5px;">Giải thích: ${escapeHtml(r.explanation)}</div>` : ""}
+                </div>
+              `).join("");
+
+              return `
+                <div class="wrong-card">
+                  <div style="font-size:12px; font-weight:800; color:#fda4af; text-transform:uppercase; margin-bottom:6px;">
+                    Câu sai #${idx + 1} • Phần Đúng / Sai (a, b, c, d)
+                  </div>
+                  <div style="font-weight:800; font-size:15px; white-space:pre-line;">
+                    ${escapeHtml(item.question.stem)}
+                  </div>
+                  ${detailRows}
+                </div>
+              `;
+            }
+
+            return `
+              <div class="wrong-card">
+                <div style="font-size:12px; font-weight:800; color:#fda4af; text-transform:uppercase; margin-bottom:6px;">
+                  Câu sai #${idx + 1} • ${item.mode === "mcq" ? "Trắc nghiệm" : "Đúng / Sai"}
+                </div>
+                <div style="font-weight:800; font-size:15px; white-space:pre-line;">
+                  ${escapeHtml(item.question.stem)}
+                </div>
+                <div class="wrong-grid">
+                  <div class="wrong-col-user">
+                    <div style="font-weight:800; color:#fda4af; margin-bottom:3px;">Bạn đã chọn / tích:</div>
+                    <div>${escapeHtml(item.userAnswer)}</div>
+                  </div>
+                  <div class="wrong-col-correct">
+                    <div style="font-weight:800; color:#6ee7b7; margin-bottom:3px;">Đáp án đúng:</div>
+                    <div style="font-weight:700;">${escapeHtml(item.correctAnswer)}</div>
+                  </div>
+                </div>
+                ${item.question.note ? `<div class="note-box">${escapeHtml(item.question.note)}</div>` : ""}
+              </div>
+            `;
+          }).join("");
+
+        return `
+          <main class="main-container">
+            <div class="card" style="margin-bottom:20px;">
+              <div class="badge-top ${isTfSection ? "badge-top-tf" : ""}">
+                ${isTfSection ? "Kết Quả Phần 2: Đúng / Sai (10 Câu)" : "Kết Quả Phần 1: Trắc Nghiệm (54 Câu)"}
+              </div>
+              <h2 style="margin:0 0 6px; font-size:26px; font-weight:900;">
+                Bạn trả lời đúng ${correctCount} / ${total} câu (${rate}%)
+              </h2>
+              <div style="font-size:13px; color:var(--text-muted);">
+                ${isTfSection ? `Tổng số ý đúng: ${correctStatements} / ${totalStatements} ý • ` : ""}Thời gian đã làm: ${formatDuration(state.elapsedSeconds)} • Không giới hạn thời gian
+              </div>
+
+              <div class="stats-row">
+                <div class="stat-box">
+                  <div class="stat-num" style="color:#34d399;">${correctCount}</div>
+                  <div class="stat-label">Câu đúng</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-num" style="color:#fb7185;">${wrongCount}</div>
+                  <div class="stat-label">Câu sai</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-num" style="color:#a78bfa;">${rate}%</div>
+                  <div class="stat-label">Độ chính xác</div>
+                </div>
+                ${isTfSection ? `
+                  <div class="stat-box">
+                    <div class="stat-num" style="color:#38bdf8;">${correctStatements}/${totalStatements}</div>
+                    <div class="stat-label">Số ý đúng</div>
+                  </div>
+                ` : ""}
+              </div>
+
+              <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:22px;">
+                ${isTfSection ? `
+                  <button type="button" class="btn-success" onclick="appActions.startTfSection()">
+                    Làm lại Phần Đúng / Sai (10 câu)
+                  </button>
+                ` : `
+                  <button type="button" class="btn-primary" onclick="appActions.startQuiz()">
+                    Làm lại tất cả (54 câu)
+                  </button>
+                `}
+                ${wrongCount > 0 ? `
+                  <button type="button" class="btn-warning" onclick="appActions.retryWrongQuestions()">
+                    Chỉ làm lại các câu sai (${wrongCount}) →
+                  </button>
+                ` : ""}
+                <button type="button" class="btn-ghost" style="padding:13px 18px; font-size:14px;" onclick="appActions.goHome()">
+                  Về trang chủ / Đổi phần
+                </button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 style="margin:0 0 4px; font-size:19px; font-weight:900;">
+                Xem lại các câu làm sai (${wrongCount})
+              </h3>
+              <p style="margin:0; font-size:13px; color:var(--text-muted);">
+                Xem lại từng câu sai cùng đáp án đúng để ghi nhớ chắc chắn hơn.
+              </p>
+              ${wrongItemsHtml}
+            </div>
+          </main>
+        `;
+      }
+
+      function render() {
+        try {
+          const root = document.getElementById("app");
+          if (!root) return;
+
+          let bodyHtml = "";
+          if (state.screen === "home") {
+            bodyHtml = renderHome();
+          } else if (state.screen === "quiz") {
+            bodyHtml = renderQuiz();
+          } else {
+            bodyHtml = renderSummary();
+          }
+
+          const toastHtml = state.toast
+            ? `<div class="toast">${escapeHtml(state.toast)}</div>`
+            : "";
+
+          root.innerHTML = `
+            ${renderTopbar()}
+            ${bodyHtml}
+            <footer class="footer">
+              Quizizz Sinh Học • Đầy đủ 54 câu hỏi (Câu 1–49 &amp; Câu 56–60) • Chạy độc lập không cần mạng/thư viện ngoài
+            </footer>
+            ${renderQuestionModal()}
+            ${toastHtml}
+          `;
+        } catch (err) {
+          const root = document.getElementById("app");
+          if (root) {
+            root.innerHTML = `<div style="padding:24px; color:#fda4af; font-weight:700;">Lỗi hiển thị: ${escapeHtml(err && err.message ? err.message : err)}</div>`;
+          }
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", render);
+      } else {
+        render();
+      }
+    })();
+  </script>
+</body>
+</html>
